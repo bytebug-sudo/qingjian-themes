@@ -19,6 +19,7 @@ themes/<id>/            投稿的主题，一个主题一个文件夹，文件�
 examples/<id>/          青简内置主题（樱花、大肥鱼、初音未来、波奇酱、墨岩）的源文件，写主题时照着改
 tools/check.py          校验脚本，CI 与本地提交钩子都跑它
 tools/preview.py        用本机的青简生成预览图
+tools/sync-examples.py  把青简仓库的内置主题同步到 examples/（维护者发版时用）
 ```
 
 ## 提交主题
