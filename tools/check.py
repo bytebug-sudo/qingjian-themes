@@ -33,7 +33,8 @@ EXTRA_PREVIEW = re.compile(r"^\d{2}-[a-z0-9-]+\.png$")
 
 COVER_SIZE = (1200, 630)
 MAX_DESCRIPTION = 80
-MAX_SCREENSHOTS = 6  # 不含封面
+SURFACES = ["vertical", "horizontal", "panel", "keyboard", "status"]  # 青简 --theme-preview 画的五个显示面
+MAX_SCREENSHOTS = 6  # 额外截图，不含封面与五个显示面
 MAX_PREVIEW_BYTES = 500 * 1024
 MAX_THEME_BYTES = 5 * 1024 * 1024
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".svg"}
@@ -201,16 +202,24 @@ class Theme:
     def check_preview(self):
         directory = self.path / "preview"
         files = sorted(p.name for p in directory.iterdir()) if directory.is_dir() else []
+        locked = bool(self.meta.get("appearance"))
+        standard = [f"{surface}{suffix}.png" for surface in SURFACES for suffix in ([""] if locked else ["", "-dark"])]
         required = ["cover.png", "vertical.png", "horizontal.png"]
-        if not self.meta.get("appearance"):
+        if not locked:
             required.append("vertical-dark.png")
         for name in required:
             if name not in files:
                 self.error(f"preview/ 缺 {name}")
+        missing = [name for name in standard if name not in required and name not in files]
+        if missing:
+            print(f"{self.path.relative_to(ROOT)}: preview/ 建议补上 {'、'.join(missing)}（青简 0.4.1 起 tools/preview.py 会一起画）")
         for name in files:
             file = directory / name
-            if name not in required and not EXTRA_PREVIEW.match(name):
-                self.error(f"preview/{name}：额外截图命名为 01-说明.png 这样（两位编号决定详情页顺序）")
+            if name != "cover.png" and name not in standard and not EXTRA_PREVIEW.match(name):
+                if locked and name.endswith("-dark.png") and name.removesuffix("-dark.png") in SURFACES:
+                    self.error(f"preview/{name}：主题锁定了一种外观，不用深色截图")
+                else:
+                    self.error(f"preview/{name}：额外截图命名为 01-说明.png 这样（两位编号决定详情页顺序）")
                 continue
             if file.stat().st_size > MAX_PREVIEW_BYTES:
                 self.error(f"preview/{name} 超过 {MAX_PREVIEW_BYTES // 1024} KB，{SQUOOSH}")
@@ -219,11 +228,11 @@ class Theme:
                 self.error(f"preview/{name} 不是 PNG，{SQUOOSH}")
             elif name == "cover.png" and size != COVER_SIZE:
                 self.error(f"preview/cover.png 要 {COVER_SIZE[0]}×{COVER_SIZE[1]}，现在是 {size[0]}×{size[1]}，{SQUOOSH}")
-        screenshots = [f for f in files if f != "cover.png"]
-        if len(screenshots) > MAX_SCREENSHOTS:
-            self.error(f"preview/ 截图 {len(screenshots)} 张，不含封面最多 {MAX_SCREENSHOTS} 张")
-        order = {name: i for i, name in enumerate(required)}
-        self.previews = sorted(screenshots, key=lambda f: (order.get(f, len(order)), f))
+        extras = [f for f in files if EXTRA_PREVIEW.match(f)]
+        if len(extras) > MAX_SCREENSHOTS:
+            self.error(f"preview/ 额外截图 {len(extras)} 张，最多 {MAX_SCREENSHOTS} 张（不算封面与五个显示面）")
+        order = {name: i for i, name in enumerate(standard)}
+        self.previews = sorted((f for f in files if f != "cover.png"), key=lambda f: (order.get(f, len(order)), f))
 
     def index_entry(self):
         meta = self.meta

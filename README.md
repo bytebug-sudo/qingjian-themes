@@ -37,9 +37,12 @@ themes/my-theme/
   fonts/                可选，随主题带的字体（ttf / otf / ttc）与它的许可证全文
   preview/
     cover.png           封面，1200×630，官网卡片与分享图
-    vertical.png        竖排候选窗口截图
-    horizontal.png      横排候选窗口截图
-    vertical-dark.png   深色外观的竖排截图（主题锁定了一种外观时不用）
+    vertical.png        竖排候选窗口
+    horizontal.png      横排候选窗口
+    panel.png           符号面板（建议）
+    keyboard.png        键位提示，小鹤双拼敲了 zh 之后（建议）
+    status.png          状态条（建议）
+    *-dark.png          以上每张的深色外观，如 vertical-dark.png（主题锁定了一种外观时不用）
     01-xxx.png          其他截图，两位编号决定详情页里的顺序
 ```
 
@@ -56,7 +59,7 @@ themes/my-theme/
 - **分文件**（可选，青简 0.4.1 起）：`candidates.json`、`status.json`、`panel.json`、`keyboard.json`、`menu.json` 分别写 `theme.json` 里的 `windows`、`status`、`panel`、`keyboard`、`menu`，文件里直接写那一节的内容，合并到 `theme.json` 上。`meta` 一定写在 `theme.json` 里。
 - **图片**：只引用主题文件夹里的相对路径。
 - **字体**：一般写系统字体或常见字体的名字。风格离不开某个字体时（比如像素字体）可以放进 `fonts/`：只收 OFL 这类允许再分发的字体，同目录附上许可证全文（`OFL.txt`、`LICENSE` 等）；可以裁掉用不到的字缩小体积，字体算进整个主题的大小。
-- **截图**：都是 PNG，每张不超过 500 KB；不算封面最多 6 张。截图要是青简里实际显示的样子。转格式、压缩、改尺寸可以用 [Squoosh](https://squoosh.app)，网页版，不用安装。
+- **截图**：都是 PNG，每张不超过 500 KB。必须有 `vertical.png`、`horizontal.png`，没锁定外观的还要 `vertical-dark.png`；其余显示面建议都有。额外截图（`01-xxx.png`）最多 6 张，不算封面与五个显示面。截图要是青简里实际显示的样子。转格式、压缩、改尺寸可以用 [Squoosh](https://squoosh.app)，网页版，不用安装。
 - **大小**：整个主题文件夹不超过 5 MB。
 - **素材**：图片要是原创（含 AI 生成），或者你有权使用并按 `license` 发布；AI 生成的在主题 README 的「素材」一节写明。PR 模板里有一项要勾选确认。
 
@@ -66,7 +69,7 @@ themes/my-theme/
 python3 tools/preview.py themes/my-theme
 ```
 
-它用本机的青简把主题画成 `vertical.png`、`horizontal.png`（没锁定外观的再加 `vertical-dark.png`），与输入时看到的一样，画完顺手校验。
+它用本机的青简把主题的五个显示面（竖排、横排、符号面板、键位提示、状态条）各画一张，没锁定外观的每个再加一张深色，与输入时看到的一样，画完顺手校验。青简 0.4.1 之前的版本只画竖排、横排和深色竖排。
 封面 `cover.png` 与额外截图要自己做。只想校验的话：
 
 ```sh

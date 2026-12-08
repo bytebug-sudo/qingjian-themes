@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""用本机装的青简把主题画成预览图（preview/ 下的竖排、横排，没锁定外观的再加深色竖排），然后校验。
+"""用本机装的青简把主题画成预览图（preview/ 下竖排、横排、符号面板、键位提示、状态条，没锁定外观的每张再加深色），然后校验。
 
     python3 tools/preview.py themes/my-theme
     python3 tools/preview.py themes/my-theme --app "D:\\Qingjian\\qingjian-server.exe"
