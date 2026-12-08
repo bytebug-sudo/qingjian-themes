@@ -1,0 +1,205 @@
+{
+  "extends": "slate",
+  "schema": 1,
+  "meta": {
+    "id": "retro-pixel",
+    "name": "像素八位",
+    "author": "青简",
+    "license": "GPL-3.0-or-later",
+    "description": "八位游戏机年代的对话框：像素字体、双层硬边框、块状阴影，高亮行带一个选单光标",
+    "version": "0.1.0",
+    "tags": ["像素", "复古", "游戏"]
+  },
+
+  "fonts": [
+    { "file": "fonts/fusion-pixel-10px-proportional-zh_hans.otf" },
+    { "file": "fonts/fusion-pixel-12px-proportional-zh_hans.otf" }
+  ],
+
+  "variables": {
+    "text":  { "light": "#1f1d1a", "dark": "#f2eee4" },
+    "gloss": { "light": "#4f4a40", "dark": "#c9c2b2" },
+    "faint": { "light": "#8a8170", "dark": "#857e70" },
+    "fresh": { "light": "#c46a00", "dark": "#f2a33a" },
+    "cloud": { "light": "#2a5fa8", "dark": "#6fa8f0" },
+    "status_accent": { "light": "#b52e2b", "dark": "#e5544f" },
+    "diff":  { "light": "#b52e2b", "dark": "#ff8a7a" },
+
+    "surface": { "light": "#f3ead2", "dark": "#14131a" },
+    "accent":  { "light": "#b52e2b", "dark": "#b52e2b" },
+    "key":     { "light": "#1f1d1a14", "dark": "#ffffff14" },
+    "dim":     { "light": "#1f1d1a2e", "dark": "#ffffff2e" },
+    "edge":    { "light": "#1f1d1a", "dark": "#f2eee4" },
+    "rim":     { "light": "#ffffff", "dark": "#4a4858" },
+    "shadow":  { "light": "#1f1d1a", "dark": "#000000" },
+    "kb_next": { "light": "#e9c46a", "dark": "#7a5a12" },
+    "kb_next_hi": { "light": "#fbe7a8", "dark": "#a8801f" },
+    "kb_next_lo": { "light": "#b08a2a", "dark": "#4a3608" },
+    "cap":    { "light": "#fbf4e2", "dark": "#2a2834" },
+    "cap_hi": { "light": "#ffffff", "dark": "#4a4858" },
+    "cap_lo": { "light": "#b9ad90", "dark": "#0b0a10" },
+    "red_lo": "#6e1715",
+    "kb_next_text": { "light": "#1f1d1a", "dark": "#f2eee4" },
+
+    "hl_text":  "#fff6e0",
+    "hl_gloss": "#f6d9c8",
+    "hl_faint": "#eab3a6",
+    "hl_fresh": "#ffd36b",
+    "hl_cloud": "#bfe0ff",
+    "hl_diff":  "#ffe08a"
+  },
+
+  "text": {
+    "family": ["Fusion Pixel 12px Prop zh-Hans", "system"],
+    "gamma": { "light": 1.0, "dark": 1.0 },
+    "styles": {
+      "candidate": { "family": ["Fusion Pixel 10px Prop zh-Hans", "system"], "size": 20, "line_height": 26 },
+      "annotation": { "size": 12, "line_height": 16 },
+      "index": { "size": 12, "line_height": 16 },
+      "preedit": { "size": 12, "line_height": 16 },
+      "status": { "size": 12, "line_height": 16 }
+    }
+  },
+
+  "components": {
+    "pixel-frame": {
+      "type": "frame", "position": "absolute", "inset": 0, "radius": 0,
+      "border": { "width": 3, "color": "@edge" },
+      "children": [
+        { "type": "frame", "position": "absolute", "inset": 3, "radius": 0,
+          "border": { "width": 2, "color": "@rim" } }
+      ]
+    },
+
+    "cursor": {
+      "type": "text", "text": "▶", "font": "index", "margin": [6, 0, 0, 0],
+      "color": { "if": "highlighted", "then": "@hl_text", "else": "#00000000" },
+      "animation": {
+        "duration": 900, "easing": "ease-in-out",
+        "keyframes": [{ "at": 0, "x": 0 }, { "at": 0.5, "x": 2 }, { "at": 1, "x": 0 }]
+      }
+    },
+
+    "item": {
+      "type": "frame", "padding": [0, 0, 4, 0],
+      "children": [
+        { "type": "frame", "id": "highlight", "transition": { "duration": 80, "easing": "linear" },
+          "when": "highlighted", "position": "absolute", "inset": [0, -5, 0, -5], "fill": "@accent", "radius": 0 },
+        { "type": "use", "component": "cursor", "when": "highlighted", "margin": [8, 3, 0, 0] },
+        { "type": "text", "bind": "index", "font": "index", "margin": [8, 3, 0, 0],
+          "color": { "if": "highlighted", "then": "@hl_faint", "else": "@faint" } },
+        { "type": "use", "component": "word", "margin": [4, 0, 0, 0] }
+      ]
+    },
+
+    "status-cell": {
+      "type": "frame", "align_self": "stretch",
+      "children": [
+        { "type": "frame", "when": "first", "padding": [3, 8, 3, 8], "fill": "@accent",
+          "children": [{ "type": "text", "bind": "text", "font": "status", "color": "@hl_text" }] },
+        { "type": "frame", "when": "!first", "children": [
+          { "type": "frame", "width": 2, "align_self": "stretch", "margin": [3, 0, 3, 0], "fill": "@edge" },
+          { "type": "frame", "when": "!gear", "padding": [3, 8, 3, 8], "children": [
+            { "type": "text", "bind": "text", "font": "status",
+              "color": { "if": "emphasized", "then": "@status_accent", "else": "@text" } }
+          ] },
+          { "type": "frame", "when": "gear", "padding": [3, 7, 3, 7], "children": [
+            { "type": "icon", "icon": "gear", "size": 14, "height": 16, "color": "@text" }
+          ] }
+        ] }
+      ]
+    },
+
+    "row": {
+      "type": "frame",
+      "children": [
+        { "type": "frame", "id": "highlight", "transition": { "duration": 80, "easing": "linear" },
+          "when": "highlighted", "span": "row", "margin": [0, -4, 0, -4], "fill": "@accent", "radius": 0 },
+        { "type": "frame", "children": [
+          { "type": "use", "component": "cursor" },
+          { "type": "text", "bind": "index", "font": "index", "margin": [4, 0, 0, 0],
+            "color": { "if": "highlighted", "then": "@hl_faint", "else": "@faint" } }
+        ] },
+        { "type": "use", "component": "word", "margin": [4, 0, 0, 8] },
+        { "type": "annotation", "bind": "annotation", "when": "annotations", "font": "annotation",
+          "gloss": { "if": "highlighted", "then": "@hl_gloss", "else": "@gloss" },
+          "fresh": { "if": "highlighted", "then": "@hl_fresh", "else": "@fresh" },
+          "faint": { "if": "highlighted", "then": "@hl_faint", "else": "@faint" },
+          "margin": [8, 0, 0, 8] }
+      ]
+    }
+  },
+
+  "windows": {
+    "vertical": {
+      "type": "frame", "direction": "column", "padding": 11, "min_width": 180,
+      "fill": "@surface", "radius": 0,
+      "effects": [{ "type": "drop-shadow", "x": 4, "y": 4, "blur": 0, "color": "@shadow" }],
+      "children": [
+        { "type": "use", "component": "pixel-frame" },
+        { "type": "use", "component": "top_line" },
+        { "type": "frame", "when": "candidates", "table": { "row_height": 28 }, "align_self": "stretch",
+          "children": [{ "type": "repeat", "bind": "candidates", "component": "row" }] },
+        { "type": "use", "component": "pager", "align_self": "end", "margin": [4, 0, 0, 0] }
+      ]
+    },
+    "horizontal": {
+      "type": "frame", "direction": "column", "padding": 11, "fill": "@surface", "radius": 0,
+      "effects": [{ "type": "drop-shadow", "x": 4, "y": 4, "blur": 0, "color": "@shadow" }],
+      "children": [
+        { "type": "use", "component": "pixel-frame" },
+        { "type": "use", "component": "top_line" },
+        { "type": "frame", "when": "candidates", "align_self": "stretch", "padding": [0, 5, 0, 5], "gap": 8,
+          "children": [
+            { "type": "repeat", "bind": "candidates", "component": "item" },
+            { "type": "frame", "when": "page", "margin": [0, -5, 0, "auto"], "padding": [0, 0, 0, 5], "children": [
+              { "type": "use", "component": "pager", "margin": [8, 0, 0, 0] }
+            ] }
+          ] },
+        { "type": "annotation", "bind": "highlighted.annotation", "when": "highlighted.annotation|annotation_slot",
+          "font": "annotation", "gloss": "@gloss", "fresh": "@fresh", "faint": "@faint",
+          "margin": [2, -5, 0, 5], "padding": [0, 0, 2, 0] }
+      ]
+    }
+  },
+
+  "status": {
+    "root": {
+      "type": "frame", "padding": 6, "radius": 0, "fill": "@surface",
+      "effects": [{ "type": "drop-shadow", "x": 3, "y": 3, "blur": 0, "color": "@shadow" }],
+      "children": [
+        { "type": "use", "component": "pixel-frame" },
+        { "type": "repeat", "bind": "cells", "component": "status-cell" }
+      ]
+    }
+  },
+
+  "panel": {
+    "label_font": { "base": "annotation", "size": 12, "line_height": 16 },
+    "hint_font": { "base": "annotation", "size": 12, "line_height": 16 },
+    "item_font": { "base": "candidate", "size": 20, "line_height": 26 },
+    "wide_item_font": { "base": "annotation", "size": 16, "line_height": 22 },
+    "padding": 14, "radius": 0, "cell_radius": 0, "pill_radius": 0, "close_radius": 0,
+    "background": "@surface", "pill_fill": "@accent", "pill_text": "@hl_text", "underline_color": "@accent",
+    "divider": "@dim", "highlight": "@accent", "highlight_text": "@hl_text", "close_fill": "@key", "close_icon": "@text",
+    "effects": [{ "type": "drop-shadow", "x": 4, "y": 4, "blur": 0, "color": "@shadow" }],
+    "decorations": { "back": [{ "type": "use", "component": "pixel-frame" }] }
+  },
+
+  "keyboard": {
+    "key_font": { "base": "candidate", "size": 20, "line_height": 24 },
+    "label_font": { "base": "candidate", "size": 10, "line_height": 12 },
+    "root_font": { "base": "annotation", "size": 12, "line_height": 15 },
+    "padding": 14, "gap": 5, "radius": 0, "key_radius": 0,
+    "background": "@surface",
+    "key_fill": { "linear": 180, "stops": [["@cap_hi", 0], ["@cap_hi", 0.1], ["@cap", 0.1], ["@cap", 0.86], ["@cap_lo", 0.86], ["@cap_lo", 1]] },
+    "key_text": "@text", "label": "@gloss",
+    "pressed_fill": { "linear": 180, "stops": [["@red_lo", 0], ["@red_lo", 0.14], ["@accent", 0.14], ["@accent", 1]] },
+    "pressed_text": "@hl_text",
+    "next_fill": { "linear": 180, "stops": [["@kb_next_hi", 0], ["@kb_next_hi", 0.1], ["@kb_next", 0.1], ["@kb_next", 0.86], ["@kb_next_lo", 0.86], ["@kb_next_lo", 1]] },
+    "next_text": "@kb_next_text",
+    "dimmed_fill": "@key",
+    "effects": [{ "type": "drop-shadow", "x": 4, "y": 4, "blur": 0, "color": "@shadow" }],
+    "decorations": { "back": [{ "type": "use", "component": "pixel-frame" }] }
+  }
+}
