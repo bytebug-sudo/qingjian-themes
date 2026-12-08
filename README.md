@@ -30,6 +30,7 @@ tools/preview.py        用本机的青简生成预览图
 ```
 themes/my-theme/
   theme.json            主题文件
+  status.json 等        可选，把某一部分单独写成一个文件（见下）
   README.md             官网详情页的介绍：风格、设计说明、素材出处、更新记录
   LICENSE               可选，许可证全文
   images/               主题用到的图片（png / jpg / webp / svg）
@@ -51,6 +52,7 @@ themes/my-theme/
   - `description`：一句话介绍，不超过 80 字
   - `version`：主题自己的版本号，如 `1.0.0`，更新时递增
   - `tags`：可选，字符串数组，如 `["深色", "简约"]`
+- **分文件**（可选，青简 0.4.1 起）：`candidates.json`、`status.json`、`panel.json`、`keyboard.json`、`menu.json` 分别写 `theme.json` 里的 `windows`、`status`、`panel`、`keyboard`、`menu`，文件里直接写那一节的内容，合并到 `theme.json` 上。`meta` 一定写在 `theme.json` 里。
 - **图片**：只引用主题文件夹里的相对路径；不随主题打包字体，写系统字体或常见字体的名字。
 - **截图**：都是 PNG，每张不超过 500 KB；不算封面最多 6 张。截图要是青简里实际显示的样子。转格式、压缩、改尺寸可以用 [Squoosh](https://squoosh.app)，网页版，不用安装。
 - **大小**：整个主题文件夹不超过 5 MB。

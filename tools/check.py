@@ -37,7 +37,9 @@ MAX_SCREENSHOTS = 6  # 不含封面
 MAX_PREVIEW_BYTES = 500 * 1024
 MAX_THEME_BYTES = 5 * 1024 * 1024
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".svg"}
-TOP_LEVEL_FILES = {"theme.json", "README.md", "LICENSE"}
+# 显示面可以分文件写，每个文件直接写那一节的内容（与 qingjian-render 的 surface_files.rs 一致）
+SURFACE_FILES = ("candidates.json", "status.json", "panel.json", "keyboard.json", "menu.json")
+TOP_LEVEL_FILES = {"theme.json", "README.md", "LICENSE", *SURFACE_FILES}
 
 
 def strip_jsonc(text):
@@ -112,7 +114,9 @@ class Theme:
             top = rel.parts[0]
             if len(rel.parts) == 1:
                 if top not in TOP_LEVEL_FILES:
-                    self.error(f"多余的文件 {rel}：主题目录顶层只放 theme.json、README.md、LICENSE")
+                    self.error(
+                        f"多余的文件 {rel}：主题目录顶层只放 theme.json、{'、'.join(SURFACE_FILES)}、README.md、LICENSE"
+                    )
             elif top == "images":
                 if file.suffix.lower() not in IMAGE_SUFFIXES:
                     self.error(f"images/ 只放图片（png / jpg / webp / svg）：{rel}")
@@ -121,16 +125,27 @@ class Theme:
         if total > MAX_THEME_BYTES:
             self.error(f"整个主题 {total / 1024 / 1024:.1f} MB，上限 {MAX_THEME_BYTES // 1024 // 1024} MB")
 
+    def read_json(self, name):
+        try:
+            return json.loads(strip_jsonc((self.path / name).read_text(encoding="utf-8")))
+        except (json.JSONDecodeError, UnicodeDecodeError) as e:
+            self.error(f"{name} 解析不了：{e}")
+            return None
+
     def check_theme_json(self):
-        file = self.path / "theme.json"
-        if not file.is_file():
+        if not (self.path / "theme.json").is_file():
             self.error("缺 theme.json")
             return
-        try:
-            data = json.loads(strip_jsonc(file.read_text(encoding="utf-8")))
-        except (json.JSONDecodeError, UnicodeDecodeError) as e:
-            self.error(f"theme.json 解析不了：{e}")
+        data = self.read_json("theme.json")
+        if data is None:
             return
+        surfaces = []
+        for name in SURFACE_FILES:
+            if (self.path / name).is_file():
+                section = self.read_json(name)
+                if section is not None and not isinstance(section, dict):
+                    self.error(f"{name} 要写成一个对象")
+                surfaces.append(section)
         schema = data.get("schema")
         if not isinstance(schema, int) or not 1 <= schema <= SCHEMA:
             self.error(f'theme.json 的 "schema" 要写 1–{SCHEMA} 的整数，现在是 {schema!r}')
@@ -158,7 +173,7 @@ class Theme:
             self.error("meta.tags 是字符串数组")
         if meta.get("appearance") not in (None, "light", "dark"):
             self.error('meta.appearance 只能是 "light"、"dark" 或不写')
-        for ref in image_refs(data):
+        for ref in image_refs([data, *surfaces]):
             target = (self.path / ref).resolve()
             if ref.startswith("/") or ".." in Path(ref).parts or not target.is_relative_to(self.path.resolve()):
                 self.error(f"图片路径要写主题目录里的相对路径：{ref}")
