@@ -37,6 +37,9 @@ MAX_SCREENSHOTS = 6  # 不含封面
 MAX_PREVIEW_BYTES = 500 * 1024
 MAX_THEME_BYTES = 5 * 1024 * 1024
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".svg"}
+FONT_SUFFIXES = {".ttf", ".otf", ".ttc"}
+# fonts/ 里除了字体只放许可证全文（OFL.txt、LICENSE 等）
+FONT_LICENSE = re.compile(r"^(OFL|LICENSE|COPYING)[\w.-]*$", re.IGNORECASE)
 # 显示面可以分文件写，每个文件直接写那一节的内容（与 qingjian-render 的 surface_files.rs 一致）
 SURFACE_FILES = ("candidates.json", "status.json", "panel.json", "keyboard.json", "menu.json")
 TOP_LEVEL_FILES = {"theme.json", "README.md", "LICENSE", *SURFACE_FILES}
@@ -106,6 +109,7 @@ class Theme:
 
     def check_files(self):
         total = 0
+        fonts, font_licenses = [], []
         for file in self.path.rglob("*"):
             if file.is_dir():
                 continue
@@ -120,8 +124,17 @@ class Theme:
             elif top == "images":
                 if file.suffix.lower() not in IMAGE_SUFFIXES:
                     self.error(f"images/ 只放图片（png / jpg / webp / svg）：{rel}")
+            elif top == "fonts":
+                if file.suffix.lower() in FONT_SUFFIXES:
+                    fonts.append(rel)
+                elif FONT_LICENSE.match(file.name):
+                    font_licenses.append(rel)
+                else:
+                    self.error(f"fonts/ 只放字体（ttf / otf / ttc）与许可证全文：{rel}")
             elif top != "preview":
-                self.error(f"多余的目录 {top}/：只允许 images/ 与 preview/（字体不随主题打包）")
+                self.error(f"多余的目录 {top}/：只允许 images/、fonts/ 与 preview/")
+        if fonts and not font_licenses:
+            self.error("fonts/ 里的字体要附许可证全文（如 OFL.txt），只收允许再分发的字体")
         if total > MAX_THEME_BYTES:
             self.error(f"整个主题 {total / 1024 / 1024:.1f} MB，上限 {MAX_THEME_BYTES // 1024 // 1024} MB")
 

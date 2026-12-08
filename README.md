@@ -34,6 +34,7 @@ themes/my-theme/
   README.md             官网详情页的介绍：风格、设计说明、素材出处、更新记录
   LICENSE               可选，许可证全文
   images/               主题用到的图片（png / jpg / webp / svg）
+  fonts/                可选，随主题带的字体（ttf / otf / ttc）与它的许可证全文
   preview/
     cover.png           封面，1200×630，官网卡片与分享图
     vertical.png        竖排候选窗口截图
@@ -53,7 +54,8 @@ themes/my-theme/
   - `version`：主题自己的版本号，如 `1.0.0`，更新时递增
   - `tags`：可选，字符串数组，如 `["深色", "简约"]`
 - **分文件**（可选，青简 0.4.1 起）：`candidates.json`、`status.json`、`panel.json`、`keyboard.json`、`menu.json` 分别写 `theme.json` 里的 `windows`、`status`、`panel`、`keyboard`、`menu`，文件里直接写那一节的内容，合并到 `theme.json` 上。`meta` 一定写在 `theme.json` 里。
-- **图片**：只引用主题文件夹里的相对路径；不随主题打包字体，写系统字体或常见字体的名字。
+- **图片**：只引用主题文件夹里的相对路径。
+- **字体**：一般写系统字体或常见字体的名字。风格离不开某个字体时（比如像素字体）可以放进 `fonts/`：只收 OFL 这类允许再分发的字体，同目录附上许可证全文（`OFL.txt`、`LICENSE` 等）；可以裁掉用不到的字缩小体积，字体算进整个主题的大小。
 - **截图**：都是 PNG，每张不超过 500 KB；不算封面最多 6 张。截图要是青简里实际显示的样子。转格式、压缩、改尺寸可以用 [Squoosh](https://squoosh.app)，网页版，不用安装。
 - **大小**：整个主题文件夹不超过 5 MB。
 - **素材**：图片要是原创（含 AI 生成），或者你有权使用并按 `license` 发布；AI 生成的在主题 README 的「素材」一节写明。PR 模板里有一项要勾选确认。
