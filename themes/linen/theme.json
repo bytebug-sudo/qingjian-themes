@@ -1,0 +1,622 @@
+{
+  "extends": "qingjian",
+  "schema": 1,
+  "meta": {
+    "id": "linen",
+    "name": "织物",
+    "author": "青简",
+    "license": "GPL-3.0-or-later",
+    "description": "亚麻布的织纹与一圈缝线，高亮是一块缝上去的靛蓝帆布补丁，角上缝着木扣",
+    "version": "0.1.0",
+    "tags": ["温暖", "手作", "布艺"]
+  },
+  "variables": {
+    "text": {
+      "light": "#2e2820",
+      "dark": "#ece4d6"
+    },
+    "gloss": {
+      "light": "#5f5446",
+      "dark": "#c2b7a6"
+    },
+    "faint": {
+      "light": "#988b78",
+      "dark": "#887e70"
+    },
+    "fresh": {
+      "light": "#a8481e",
+      "dark": "#f0a070"
+    },
+    "cloud": {
+      "light": "#3d5f8a",
+      "dark": "#9ab8e0"
+    },
+    "status_accent": {
+      "light": "#3d5f8a",
+      "dark": "#9ab8e0"
+    },
+    "diff": {
+      "light": "#b8452f",
+      "dark": "#ff8a72"
+    },
+    "surface": {
+      "light": "#e9e0cf",
+      "dark": "#2c2823"
+    },
+    "accent": "#3d5f8a",
+    "key": {
+      "light": "#00000008",
+      "dark": "#ffffff0d"
+    },
+    "dim": {
+      "light": "#00000026",
+      "dark": "#ffffff2e"
+    },
+    "shadow": {
+      "light": "#4a3a2040",
+      "dark": "#000000a6"
+    },
+    "separator": {
+      "light": "#00000014",
+      "dark": "#ffffff1f"
+    },
+    "cap_hi": {
+      "light": "#f4ede0",
+      "dark": "#3a342d"
+    },
+    "cap_lo": {
+      "light": "#e8dfcd",
+      "dark": "#332e28"
+    },
+    "hl_text": "#ffffff",
+    "hl_gloss": "#ffffffd9",
+    "hl_faint": "#ffffffa6",
+    "hl_fresh": "#ffe2b8",
+    "hl_cloud": "#dbe9ff",
+    "hl_diff": "#ffe0d8",
+    "surface_hi": {
+      "light": "#efe7d8",
+      "dark": "#322d27"
+    },
+    "indigo": "#3d5f8a",
+    "rust": {
+      "light": "#b8452f",
+      "dark": "#f0a070"
+    }
+  },
+  "components": {
+    "linen-highlight": {
+      "type": "frame",
+      "id": "highlight",
+      "transition": {
+        "duration": 140,
+        "easing": "ease-out"
+      },
+      "when": "highlighted",
+      "radius": 3,
+      "fill": {
+        "image": "images/denim.jpg",
+        "scale": 2,
+        "repeat": "round"
+      },
+      "effects": [
+        {
+          "type": "drop-shadow",
+          "y": 1,
+          "blur": 2,
+          "color": "#00000040"
+        }
+      ],
+      "children": [
+        {
+          "type": "frame",
+          "position": "absolute",
+          "inset": [0, 0, 0, 0],
+          "radius": 3,
+          "fill": {
+            "image": "images/stitch-gold.svg",
+            "slice": [6, 6, 6, 6],
+            "repeat": "round"
+          }
+        }
+      ]
+    },
+    "linen-weave": {
+      "type": "frame",
+      "position": "absolute",
+      "inset": [0, 0, 0, 0],
+      "radius": 8,
+      "fill": {
+        "image": "images/weave.png",
+        "scale": 2,
+        "repeat": "round"
+      },
+      "opacity": 0.85
+    },
+    "linen-drape": {
+      "type": "frame",
+      "position": "absolute",
+      "inset": [0, 0, 0, 0],
+      "radius": 8,
+      "fill": {
+        "light": {
+          "image": "images/drape-light.svg"
+        },
+        "dark": {
+          "image": "images/drape-dark.svg"
+        }
+      }
+    },
+    "linen-hem": {
+      "type": "frame",
+      "position": "absolute",
+      "inset": [0, 0, 0, 0],
+      "radius": 8,
+      "fill": {
+        "light": {
+          "image": "images/hem-light.svg",
+          "slice": [12, 12, 12, 12],
+          "repeat": "round"
+        },
+        "dark": {
+          "image": "images/hem-dark.svg",
+          "slice": [12, 12, 12, 12],
+          "repeat": "round"
+        }
+      }
+    },
+    "linen-button": {
+      "type": "frame",
+      "position": "absolute",
+      "width": 18,
+      "height": 18,
+      "fill": {
+        "image": "images/button.svg"
+      },
+      "effects": [
+        {
+          "type": "drop-shadow",
+          "y": 1,
+          "blur": 1.5,
+          "color": "#00000059"
+        }
+      ]
+    },
+    "row": {
+      "type": "frame",
+      "children": [
+        {
+          "type": "use",
+          "component": "linen-highlight",
+          "span": "row",
+          "margin": [1, -6, 1, -6]
+        },
+        {
+          "type": "text",
+          "bind": "index",
+          "font": "index",
+          "margin": [7, 0, 0, 0],
+          "color": {
+            "if": "highlighted",
+            "then": "@hl_faint",
+            "else": "@faint"
+          }
+        },
+        {
+          "type": "use",
+          "component": "word",
+          "margin": [4, 0, 0, 8]
+        },
+        {
+          "type": "annotation",
+          "bind": "annotation",
+          "when": "annotations",
+          "font": "annotation",
+          "gloss": {
+            "if": "highlighted",
+            "then": "@hl_gloss",
+            "else": "@gloss"
+          },
+          "fresh": {
+            "if": "highlighted",
+            "then": "@hl_fresh",
+            "else": "@fresh"
+          },
+          "faint": {
+            "if": "highlighted",
+            "then": "@hl_faint",
+            "else": "@faint"
+          },
+          "margin": [8, 0, 0, 8]
+        }
+      ]
+    },
+    "item": {
+      "type": "frame",
+      "padding": [3, 0, 5, 0],
+      "children": [
+        {
+          "type": "use",
+          "component": "linen-highlight",
+          "position": "absolute",
+          "inset": [0, -8, 0, -8]
+        },
+        {
+          "type": "text",
+          "bind": "index",
+          "font": "index",
+          "margin": [8, 3, 0, 0],
+          "color": {
+            "if": "highlighted",
+            "then": "@hl_faint",
+            "else": "@faint"
+          }
+        },
+        {
+          "type": "use",
+          "component": "word",
+          "margin": [4, 0, 0, 0]
+        }
+      ]
+    },
+    "linen-status-cell": {
+      "type": "frame",
+      "align_self": "center",
+      "children": [
+        {
+          "type": "frame",
+          "when": "!first",
+          "width": 1,
+          "height": 14,
+          "align_self": "center",
+          "fill": "@separator"
+        },
+        {
+          "type": "frame",
+          "when": "!gear",
+          "height": 24,
+          "padding": [3, 9, 3, 9],
+          "children": [
+            {
+              "type": "text",
+              "bind": "text",
+              "font": {
+                "base": "candidate",
+                "size": 14,
+                "line_height": 18
+              },
+              "color": {
+                "if": "emphasized",
+                "then": "@status_accent",
+                "else": "@gloss"
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "when": "gear",
+          "height": 24,
+          "padding": [5, 8, 5, 8],
+          "children": [
+            {
+              "type": "icon",
+              "icon": "gear",
+              "size": 14,
+              "color": "@gloss"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "windows": {
+    "vertical": {
+      "type": "frame",
+      "direction": "column",
+      "padding": [16, 18, 16, 18],
+      "min_width": 210,
+      "radius": 8,
+      "fill": {
+        "linear": 180,
+        "stops": ["@surface_hi", "@surface"]
+      },
+      "effects": [
+        {
+          "type": "drop-shadow",
+          "y": 6,
+          "blur": 16,
+          "color": "@shadow"
+        }
+      ],
+      "children": [
+        {
+          "type": "use",
+          "component": "linen-weave"
+        },
+        {
+          "type": "use",
+          "component": "linen-drape"
+        },
+        {
+          "type": "use",
+          "component": "linen-hem"
+        },
+        {
+          "type": "use",
+          "component": "top_line",
+          "margin": [0, 20, 0, 0]
+        },
+        {
+          "type": "frame",
+          "when": "candidates",
+          "table": {
+            "row_height": 30
+          },
+          "align_self": "stretch",
+          "children": [
+            {
+              "type": "repeat",
+              "bind": "candidates",
+              "component": "row"
+            }
+          ]
+        },
+        {
+          "type": "use",
+          "component": "pager",
+          "align_self": "end",
+          "margin": [4, 0, 0, 0]
+        },
+        {
+          "type": "use",
+          "component": "linen-button",
+          "inset": [7, 7, "auto", "auto"]
+        }
+      ]
+    },
+    "horizontal": {
+      "type": "frame",
+      "direction": "column",
+      "padding": [16, 34, 16, 20],
+      "radius": 8,
+      "fill": {
+        "linear": 180,
+        "stops": ["@surface_hi", "@surface"]
+      },
+      "effects": [
+        {
+          "type": "drop-shadow",
+          "y": 6,
+          "blur": 16,
+          "color": "@shadow"
+        }
+      ],
+      "children": [
+        {
+          "type": "use",
+          "component": "linen-weave"
+        },
+        {
+          "type": "use",
+          "component": "linen-drape"
+        },
+        {
+          "type": "use",
+          "component": "linen-hem"
+        },
+        {
+          "type": "use",
+          "component": "top_line"
+        },
+        {
+          "type": "frame",
+          "when": "candidates",
+          "align_self": "stretch",
+          "padding": [2, 8, 0, 8],
+          "gap": 14,
+          "children": [
+            {
+              "type": "repeat",
+              "bind": "candidates",
+              "component": "item"
+            },
+            {
+              "type": "frame",
+              "when": "page",
+              "margin": [0, -5, 0, "auto"],
+              "padding": [0, 0, 0, 5],
+              "children": [
+                {
+                  "type": "use",
+                  "component": "pager",
+                  "margin": [10, 0, 0, 0]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "annotation",
+          "bind": "highlighted.annotation",
+          "when": "highlighted.annotation|annotation_slot",
+          "font": "annotation",
+          "gloss": "@gloss",
+          "fresh": "@fresh",
+          "faint": "@faint",
+          "margin": [3, -5, 0, 5],
+          "padding": [0, 0, 2, 0]
+        },
+        {
+          "type": "use",
+          "component": "linen-button",
+          "inset": [7, 7, "auto", "auto"]
+        }
+      ]
+    },
+    "strip": {
+      "fill": "@surface"
+    }
+  },
+  "status": {
+    "root": {
+      "type": "frame",
+      "padding": [10, 12, 10, 12],
+      "radius": 8,
+      "fill": {
+        "linear": 180,
+        "stops": ["@surface_hi", "@surface"]
+      },
+      "effects": [
+        {
+          "type": "drop-shadow",
+          "y": 4,
+          "blur": 10,
+          "color": "@shadow"
+        }
+      ],
+      "children": [
+        {
+          "type": "use",
+          "component": "linen-weave"
+        },
+        {
+          "type": "use",
+          "component": "linen-drape"
+        },
+        {
+          "type": "use",
+          "component": "linen-hem"
+        },
+        {
+          "type": "repeat",
+          "bind": "cells",
+          "component": "linen-status-cell"
+        }
+      ]
+    }
+  },
+  "panel": {
+    "radius": 8,
+    "background": {
+      "linear": 180,
+      "stops": ["@surface_hi", "@surface"]
+    },
+    "cell_radius": 3,
+    "pill_radius": 3,
+    "pill_fill": {
+      "image": "images/patch.jpg",
+      "scale": 2,
+      "slice": [6, 6, 6, 6]
+    },
+    "pill_text": "@hl_text",
+    "highlight": {
+      "image": "images/patch.jpg",
+      "scale": 2,
+      "slice": [6, 6, 6, 6]
+    },
+    "highlight_text": "@hl_text",
+    "underline_color": "@indigo",
+    "divider": "@separator",
+    "effects": [
+      {
+        "type": "drop-shadow",
+        "y": 6,
+        "blur": 16,
+        "color": "@shadow"
+      }
+    ],
+    "decorations": {
+      "back": [
+        {
+          "type": "use",
+          "component": "linen-weave"
+        },
+        {
+          "type": "use",
+          "component": "linen-drape"
+        },
+        {
+          "type": "use",
+          "component": "linen-hem"
+        }
+      ]
+    },
+    "padding": 16
+  },
+  "keyboard": {
+    "radius": 8,
+    "background": {
+      "linear": 180,
+      "stops": ["@surface_hi", "@surface"]
+    },
+    "key_fill": {
+      "light": {
+        "image": "images/key-light.png",
+        "scale": 2,
+        "slice": [9, 9, 9, 9]
+      },
+      "dark": {
+        "image": "images/key-dark.png",
+        "scale": 2,
+        "slice": [9, 9, 9, 9]
+      }
+    },
+    "next_fill": {
+      "light": {
+        "image": "images/key-light.png",
+        "scale": 2,
+        "slice": [9, 9, 9, 9]
+      },
+      "dark": {
+        "image": "images/key-dark.png",
+        "scale": 2,
+        "slice": [9, 9, 9, 9]
+      }
+    },
+    "next_text": "@text",
+    "pressed_fill": {
+      "image": "images/patch.jpg",
+      "scale": 2,
+      "slice": [6, 6, 6, 6]
+    },
+    "pressed_text": "#ffffff",
+    "dimmed_fill": {
+      "light": "#00000012",
+      "dark": "#00000033"
+    },
+    "initial": "@rust",
+    "effects": [
+      {
+        "type": "drop-shadow",
+        "y": 6,
+        "blur": 16,
+        "color": "@shadow"
+      }
+    ],
+    "decorations": {
+      "back": [
+        {
+          "type": "use",
+          "component": "linen-weave"
+        },
+        {
+          "type": "use",
+          "component": "linen-drape"
+        },
+        {
+          "type": "use",
+          "component": "linen-hem"
+        }
+      ],
+      "front": [
+        {
+          "type": "use",
+          "component": "linen-button",
+          "inset": ["auto", 22, 18, "auto"]
+        }
+      ]
+    },
+    "padding": 18
+  }
+}
