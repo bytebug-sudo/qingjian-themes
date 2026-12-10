@@ -1,0 +1,219 @@
+{
+  "extends": "qingjian",
+  "schema": 1,
+  "meta": {
+    "id": "film",
+    "name": "胶片",
+    "author": "青简",
+    "license": "GPL-3.0-or-later",
+    "description": "一段胶片：上下片边排着齿孔，高亮是一格曝光的琥珀色画面，角上带一点漏光",
+    "version": "0.1.0",
+    "tags": ["复古", "摄影", "电影"]
+  },
+
+  "variables": {
+    "text": { "light": "#2b2118", "dark": "#efe4d2" },
+    "gloss": { "light": "#5e4c3a", "dark": "#c4b49c" },
+    "faint": { "light": "#9a8670", "dark": "#8a7b66" },
+    "fresh": { "light": "#b8561a", "dark": "#ffa45c" },
+    "cloud": { "light": "#2b6f86", "dark": "#7cc6dd" },
+    "status_accent": { "light": "#b8561a", "dark": "#ffa45c" },
+    "diff": { "light": "#c23a2b", "dark": "#ff8070" },
+    "surface": { "light": "#efe5d3", "dark": "#211b16" },
+    "accent": "#c9692a",
+    "key": { "light": "#00000008", "dark": "#ffffff0d" },
+    "dim": { "light": "#00000026", "dark": "#ffffff2e" },
+    "shadow": { "light": "#00000040", "dark": "#000000a6" },
+    "separator": { "light": "#00000014", "dark": "#ffffff1f" },
+    "cap_hi": { "light": "#f8f1e4", "dark": "#3a3129" },
+    "cap_lo": { "light": "#ebdfca", "dark": "#30281f" },
+    "next_fill": { "light": "#f6dcbc", "dark": "#4a3218" },
+    "next_text": { "light": "#5a2e08", "dark": "#ffd7a8" },
+
+    "base": "#17130f",
+    "ink": "#e0a43c",
+    "amber": "#c9692a",
+
+    "hl_text": "#ffffff",
+    "hl_gloss": "#ffffffd9",
+    "hl_faint": "#ffffffb3",
+    "hl_fresh": "#fff0b8",
+    "hl_cloud": "#d8f3ff",
+    "hl_diff": "#ffe0d8"
+  },
+
+  "components": {
+    "film-highlight": {
+      "type": "frame", "id": "highlight", "transition": { "duration": 140, "easing": "ease-out" },
+      "when": "highlighted",
+      "fill": { "image": "images/frame.svg", "slice": [3.5, 0, 3.5, 0], "repeat": "round" }
+    },
+
+    "film-grain": {
+      "type": "frame", "position": "absolute", "inset": [0, 0, 0, 0],
+      "fill": { "image": "images/grain.svg", "repeat": "round" }, "opacity": 0.55
+    },
+
+    "film-scratches": {
+      "type": "frame", "position": "absolute", "inset": [0, 0, 0, 0],
+      "fill": { "image": "images/scratches.svg", "repeat": "round" }
+    },
+
+    "film-vignette": {
+      "type": "frame", "position": "absolute", "inset": [0, 0, 0, 0],
+      "fill": { "light": { "radial": [0.5, 0.5], "stops": [["#5a381800", 0.45], "#5a38183d"] },
+                "dark": { "radial": [0.5, 0.5], "stops": [["#00000000", 0.4], "#0000008c"] } }
+    },
+
+    "film-strip": {
+      "type": "frame", "position": "absolute", "inset": [0, 0, 0, 0], "radius": 2,
+      "fill": { "image": "images/strip.svg", "slice": [14, 3, 14, 3], "repeat": "round" }
+    },
+
+    "film-strip-v": {
+      "type": "frame", "position": "absolute", "inset": [0, 0, 0, 0], "radius": 2,
+      "fill": { "image": "images/strip-v.svg", "slice": [3, 14, 3, 14], "repeat": "round" }
+    },
+
+    "film-leak": {
+      "type": "frame", "position": "absolute", "inset": [0, 0, 0, 0], "radius": 2,
+      "fill": { "light": { "radial": [1, 0], "stops": ["#ff8a3d40", ["#ff8a3d14", 0.35], ["#ff8a3d00", 0.6]] },
+                "dark": { "radial": [1, 0], "stops": ["#ff7a2a40", ["#ff7a2a17", 0.35], ["#ff7a2a00", 0.6]] } }
+    },
+
+    "row": {
+      "type": "frame",
+      "children": [
+        { "type": "use", "component": "film-highlight", "span": "row", "margin": [-1, -6, -1, -6] },
+        { "type": "text", "bind": "index", "font": "index", "margin": [7, 0, 0, 0],
+          "color": { "if": "highlighted", "then": "@hl_faint", "else": "@faint" } },
+        { "type": "use", "component": "word", "margin": [4, 0, 0, 8] },
+        { "type": "annotation", "bind": "annotation", "when": "annotations", "font": "annotation",
+          "gloss": { "if": "highlighted", "then": "@hl_gloss", "else": "@gloss" },
+          "fresh": { "if": "highlighted", "then": "@hl_fresh", "else": "@fresh" },
+          "faint": { "if": "highlighted", "then": "@hl_faint", "else": "@faint" },
+          "margin": [8, 0, 0, 8] }
+      ]
+    },
+
+    "item": {
+      "type": "frame", "padding": [3, 0, 5, 0],
+      "children": [
+        { "type": "use", "component": "film-highlight", "position": "absolute", "inset": [-3, -8, -3, -8] },
+        { "type": "text", "bind": "index", "font": "index", "margin": [8, 3, 0, 0],
+          "color": { "if": "highlighted", "then": "@hl_faint", "else": "@faint" } },
+        { "type": "use", "component": "word", "margin": [4, 0, 0, 0] }
+      ]
+    },
+
+    "film-status-cell": {
+      "type": "frame", "align_self": "center",
+      "children": [
+        { "type": "frame", "when": "!first", "width": 1, "height": 14, "align_self": "center", "fill": "@separator" },
+        { "type": "frame", "when": "!gear", "height": 24, "padding": [3, 9, 3, 9], "children": [
+          { "type": "text", "bind": "text", "font": { "base": "candidate", "size": 14, "line_height": 18 },
+            "color": { "if": "emphasized", "then": "@status_accent", "else": "@gloss" } }
+        ] },
+        { "type": "frame", "when": "gear", "height": 24, "padding": [5, 8, 5, 8], "children": [
+          { "type": "icon", "icon": "gear", "size": 14, "color": "@gloss" }
+        ] }
+      ]
+    }
+  },
+
+  "windows": {
+    "vertical": {
+      "type": "frame", "direction": "column", "padding": [10, 24, 10, 24], "min_width": 210, "radius": 2,
+      "fill": "@surface",
+      "effects": [{ "type": "drop-shadow", "y": 6, "blur": 16, "color": "@shadow" }],
+      "children": [
+        { "type": "use", "component": "film-grain" },
+        { "type": "use", "component": "film-scratches" },
+        { "type": "use", "component": "film-vignette" },
+        { "type": "use", "component": "film-leak" },
+        { "type": "use", "component": "film-strip-v" },
+        { "type": "use", "component": "top_line" },
+        { "type": "frame", "when": "candidates", "table": { "row_height": 30 }, "align_self": "stretch",
+          "children": [{ "type": "repeat", "bind": "candidates", "component": "row" }] },
+        { "type": "use", "component": "pager", "align_self": "end", "margin": [4, 0, 0, 0] }
+      ]
+    },
+    "horizontal": {
+      "type": "frame", "direction": "column", "padding": [21, 16, 21, 16], "radius": 2,
+      "fill": "@surface",
+      "effects": [{ "type": "drop-shadow", "y": 6, "blur": 16, "color": "@shadow" }],
+      "children": [
+        { "type": "use", "component": "film-grain" },
+        { "type": "use", "component": "film-scratches" },
+        { "type": "use", "component": "film-vignette" },
+        { "type": "use", "component": "film-leak" },
+        { "type": "use", "component": "film-strip" },
+        { "type": "text", "text": "▸ 17", "position": "absolute", "inset": [9, "auto", "auto", 46], "font": { "base": "index", "size": 6.5, "line_height": 5 }, "color": "@ink" },
+        { "type": "text", "text": "17A", "position": "absolute", "inset": [9, "auto", "auto", 210], "font": { "base": "index", "size": 6.5, "line_height": 5 }, "color": "@ink" },
+        { "type": "text", "text": "▸ 18", "position": "absolute", "inset": [9, 120, "auto", "auto"], "font": { "base": "index", "size": 6.5, "line_height": 5 }, "color": "@ink" },
+        { "type": "use", "component": "top_line" },
+        { "type": "frame", "when": "candidates", "align_self": "stretch", "padding": [3, 8, 0, 8], "gap": 14,
+          "children": [
+            { "type": "repeat", "bind": "candidates", "component": "item" },
+            { "type": "frame", "when": "page", "margin": [0, -5, 0, "auto"], "padding": [0, 0, 0, 5], "children": [
+              { "type": "use", "component": "pager", "margin": [10, 0, 0, 0] }
+            ] }
+          ] },
+        { "type": "annotation", "bind": "highlighted.annotation", "when": "highlighted.annotation|annotation_slot",
+          "font": "annotation", "gloss": "@gloss", "fresh": "@fresh", "faint": "@faint",
+          "margin": [5, -5, 0, 5], "padding": [0, 0, 2, 0] }
+      ]
+    },
+    "strip": {
+      "fill": "@surface"
+    }
+  },
+
+  "status": {
+    "root": {
+      "type": "frame", "padding": [9, 8, 9, 8], "radius": 2, "fill": "@surface",
+      "effects": [{ "type": "drop-shadow", "y": 4, "blur": 10, "color": "@shadow" }],
+      "children": [
+        { "type": "frame", "position": "absolute", "inset": [0, 0, 0, 0], "radius": 2,
+          "fill": { "image": "images/strip-small.svg", "slice": [6, 2, 6, 2], "repeat": "round" } },
+        { "type": "repeat", "bind": "cells", "component": "film-status-cell" }
+      ]
+    }
+  },
+
+  "panel": {
+    "radius": 2, "padding": 26, "cell_radius": 0, "pill_radius": 0,
+    "background": "@surface",
+    "pill_fill": { "image": "images/frame.svg", "slice": [3.5, 0, 3.5, 0], "repeat": "round" }, "pill_text": "@hl_text",
+    "highlight": { "image": "images/frame.svg", "slice": [3.5, 0, 3.5, 0], "repeat": "round" }, "highlight_text": "@hl_text",
+    "underline_color": "@amber", "divider": "@separator",
+    "effects": [{ "type": "drop-shadow", "y": 6, "blur": 16, "color": "@shadow" }],
+    "decorations": {
+      "back": [{ "type": "use", "component": "film-grain" }, { "type": "use", "component": "film-scratches" }, { "type": "use", "component": "film-vignette" }, { "type": "use", "component": "film-leak" }, { "type": "use", "component": "film-strip" }]
+    }
+  },
+
+  "keyboard": {
+    "radius": 2, "padding": 22,
+    "background": "@surface",
+    "key_fill": { "linear": 180, "stops": ["@cap_hi", "@cap_lo"] },
+    "next_fill": "@next_fill", "next_text": "@next_text",
+    "pressed_fill": { "image": "images/frame.svg", "slice": [3.5, 0, 3.5, 0], "repeat": "round" }, "pressed_text": "#ffffff",
+    "dimmed_fill": "@key",
+    "initial": "@amber",
+    "effects": [{ "type": "drop-shadow", "y": 6, "blur": 16, "color": "@shadow" }],
+    "decorations": {
+      "back": [{ "type": "use", "component": "film-grain" }, { "type": "use", "component": "film-scratches" }, { "type": "use", "component": "film-vignette" }, { "type": "use", "component": "film-leak" }, { "type": "use", "component": "film-strip" }],
+      "front": [
+        { "type": "frame", "position": "absolute", "inset": ["auto", 46, 26, "auto"], "width": 46, "height": 46, "direction": "column",
+          "fill": { "image": "images/leader.svg" }, "effects": [{ "type": "drop-shadow", "y": 1, "blur": 3, "color": "#00000059" }],
+          "children": [
+            { "type": "frame", "position": "absolute", "inset": [0, 0, 0, 0], "fill": { "image": "images/leader-sweep.svg" },
+              "animation": { "duration": 1000, "easing": "linear", "keyframes": [{ "at": 0, "rotate": 0 }, { "at": 1, "rotate": 360 }] } },
+            { "type": "text", "text": "3", "align_self": "center",
+              "font": { "base": "candidate", "size": 26, "line_height": 46, "weight": "bold" }, "color": "#2a221a" }
+          ] }
+      ]
+    }
+  }
+}
