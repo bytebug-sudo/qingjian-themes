@@ -1,0 +1,247 @@
+{
+  "extends": "qingjian",
+  "schema": 1,
+  "meta": {
+    "id": "seasalt",
+    "name": "海盐",
+    "author": "青简",
+    "license": "GPL-3.0-or-later",
+    "description": "浅海的水面晃着阳光的波纹，底边是一道浪花漫上沙滩，沙上躺着几块海玻璃，盐粒偶尔闪一下；高亮是一片磨砂的海玻璃",
+    "version": "0.1.0",
+    "tags": ["清爽", "海边", "夏天"]
+  },
+
+  "variables": {
+    "text": { "light": "#1f3a40", "dark": "#e3f3f5" },
+    "gloss": { "light": "#44636a", "dark": "#a9c6cb" },
+    "faint": { "light": "#82a0a5", "dark": "#6f8d93" },
+    "fresh": { "light": "#c8573a", "dark": "#ffb08a" },
+    "cloud": { "light": "#2b7699", "dark": "#8fd6f0" },
+    "status_accent": { "light": "#2b8a90", "dark": "#7fded8" },
+    "diff": { "light": "#c24a3a", "dark": "#ff8c7a" },
+    "surface": { "light": "#d9f0f1", "dark": "#0f2e3a" },
+    "accent": "#3a9ea2",
+    "key": { "light": "#00000008", "dark": "#ffffff0d" },
+    "dim": { "light": "#00000026", "dark": "#ffffff2e" },
+    "shadow": { "light": "#1d5a6040", "dark": "#000000a6" },
+    "separator": { "light": "#1d4a5020", "dark": "#ffffff1f" },
+
+    "sea_top": { "light": "#f1fafa", "dark": "#0a1c27" },
+    "sea_mid": { "light": "#d9f0f1", "dark": "#0d2a36" },
+    "sea_low": { "light": "#b9e3e6", "dark": "#123f4c" },
+
+    "hl_text": "#ffffff",
+    "hl_gloss": "#ffffffe0",
+    "hl_faint": "#ffffffb3",
+    "hl_fresh": "#ffe6c8",
+    "hl_cloud": "#e0f6ff",
+    "hl_diff": "#ffe4de"
+  },
+
+  "components": {
+    "sea-highlight": {
+      "type": "frame", "id": "highlight", "transition": { "duration": 160, "easing": "ease-out" },
+      "when": "highlighted", "radius": 10,
+      "fill": { "light": { "image": "images/glass-light.svg" }, "dark": { "image": "images/glass-dark.svg" } },
+      "effects": [
+        { "type": "drop-shadow", "y": 1.5, "blur": 4, "color": "#14505a40" },
+        { "type": "inner-shadow", "y": 1, "blur": 1, "color": "#ffffff73" },
+        { "type": "inner-shadow", "y": -1, "blur": 2, "color": "#0a3a4040" }
+      ]
+    },
+
+    "sea-caustics": {
+      "type": "frame", "position": "absolute", "inset": [0, 0, 0, 0], "radius": 12,
+      "fill": {
+        "light": { "image": "images/caustics-light.png", "scale": 2, "repeat": "round" },
+        "dark": { "image": "images/caustics-dark.png", "scale": 2, "repeat": "round" }
+      }
+    },
+
+    "sea-sand": {
+      "type": "frame", "position": "absolute", "inset": ["auto", 0, 0, 0], "height": 24, "radius": 12,
+      "fill": {
+        "light": { "image": "images/shore-light.png", "scale": 2, "repeat": "round" },
+        "dark": { "image": "images/shore-dark.png", "scale": 2, "repeat": "round" }
+      }
+    },
+
+    "sea-foam": {
+      "type": "frame", "position": "absolute", "inset": ["auto", 0, 0, 0], "height": 24, "radius": 12,
+      "fill": {
+        "light": { "image": "images/foam-light.svg", "repeat": "round" },
+        "dark": { "image": "images/foam-dark.svg", "repeat": "round" }
+      },
+      "animation": {
+        "duration": 5200, "easing": "ease-in-out",
+        "keyframes": [{ "at": 0, "y": 0 }, { "at": 0.4, "y": -2 }, { "at": 1, "y": 0 }]
+      }
+    },
+
+    "sea-glass": {
+      "type": "frame", "position": "absolute", "width": 44, "height": 22,
+      "fill": { "image": "images/seaglass.svg" },
+      "effects": [{ "type": "drop-shadow", "y": 1, "blur": 1.5, "color": "#3a2a1a4d" }]
+    },
+
+    "sea-sparkle": {
+      "type": "frame", "position": "absolute", "width": 10, "height": 10,
+      "fill": { "image": "images/sparkle.svg" },
+      "animation": {
+        "duration": 3000, "easing": "ease-in-out",
+        "keyframes": [{ "at": 0, "opacity": 0, "scale": 0.6 }, { "at": 0.15, "opacity": 1, "scale": 1 }, { "at": 0.32, "opacity": 0, "scale": 0.6 }, { "at": 1, "opacity": 0, "scale": 0.6 }]
+      }
+    },
+
+    "sea-sparkle-late": {
+      "type": "frame", "position": "absolute", "width": 8, "height": 8,
+      "fill": { "image": "images/sparkle.svg" },
+      "animation": {
+        "duration": 4100, "easing": "ease-in-out",
+        "keyframes": [{ "at": 0, "opacity": 0, "scale": 0.6 }, { "at": 0.55, "opacity": 0, "scale": 0.6 }, { "at": 0.68, "opacity": 0.9, "scale": 1 }, { "at": 0.82, "opacity": 0, "scale": 0.6 }, { "at": 1, "opacity": 0, "scale": 0.6 }]
+      }
+    },
+
+    "row": {
+      "type": "frame",
+      "children": [
+        { "type": "use", "component": "sea-highlight", "span": "row", "margin": [1, -6, 1, -6] },
+        { "type": "text", "bind": "index", "font": "index", "margin": [7, 0, 0, 0],
+          "color": { "if": "highlighted", "then": "@hl_faint", "else": "@faint" } },
+        { "type": "use", "component": "word", "margin": [4, 0, 0, 8] },
+        { "type": "annotation", "bind": "annotation", "when": "annotations", "font": "annotation",
+          "gloss": { "if": "highlighted", "then": "@hl_gloss", "else": "@gloss" },
+          "fresh": { "if": "highlighted", "then": "@hl_fresh", "else": "@fresh" },
+          "faint": { "if": "highlighted", "then": "@hl_faint", "else": "@faint" },
+          "margin": [8, 0, 0, 8] }
+      ]
+    },
+
+    "item": {
+      "type": "frame", "padding": [3, 0, 5, 0],
+      "children": [
+        { "type": "use", "component": "sea-highlight", "position": "absolute", "inset": [0, -8, 0, -8] },
+        { "type": "text", "bind": "index", "font": "index", "margin": [8, 3, 0, 0],
+          "color": { "if": "highlighted", "then": "@hl_faint", "else": "@faint" } },
+        { "type": "use", "component": "word", "margin": [4, 0, 0, 0] }
+      ]
+    },
+
+    "sea-status-cell": {
+      "type": "frame", "align_self": "center",
+      "children": [
+        { "type": "frame", "when": "!first", "width": 1, "height": 14, "align_self": "center", "fill": "@separator" },
+        { "type": "frame", "when": "!gear", "height": 24, "padding": [3, 9, 3, 9],
+          "children": [
+            { "type": "text", "bind": "text", "font": { "base": "candidate", "size": 14, "line_height": 18 },
+              "color": { "if": "emphasized", "then": "@status_accent", "else": "@gloss" } }
+          ] },
+        { "type": "frame", "when": "gear", "height": 24, "padding": [5, 8, 5, 8],
+          "children": [{ "type": "icon", "icon": "gear", "size": 14, "color": "@gloss" }] }
+      ]
+    }
+  },
+
+  "windows": {
+    "vertical": {
+      "type": "frame", "direction": "column", "padding": [16, 18, 30, 18], "min_width": 210, "radius": 12,
+      "fill": { "linear": 180, "stops": ["@sea_top", ["@sea_mid", 0.4], ["@sea_low", 0.72], "@sea_low"] },
+      "effects": [{ "type": "drop-shadow", "y": 6, "blur": 18, "color": "@shadow" }],
+      "children": [
+        { "type": "use", "component": "sea-caustics" },
+        { "type": "use", "component": "sea-sand" },
+        { "type": "use", "component": "sea-foam" },
+        { "type": "use", "component": "sea-glass", "inset": ["auto", 14, 1, "auto"] },
+        { "type": "use", "component": "sea-sparkle", "inset": ["auto", "auto", 3, 40] },
+        { "type": "use", "component": "sea-sparkle-late", "inset": ["auto", "auto", 7, 96] },
+        { "type": "use", "component": "top_line", "margin": [0, 20, 0, 0] },
+        { "type": "frame", "when": "candidates", "table": { "row_height": 30 }, "align_self": "stretch",
+          "children": [{ "type": "repeat", "bind": "candidates", "component": "row" }] },
+        { "type": "use", "component": "pager", "align_self": "end", "margin": [4, 0, 0, 0] }
+      ]
+    },
+    "horizontal": {
+      "type": "frame", "direction": "column", "padding": [16, 20, 28, 20], "radius": 12,
+      "fill": { "linear": 180, "stops": ["@sea_top", ["@sea_mid", 0.4], ["@sea_low", 0.72], "@sea_low"] },
+      "effects": [{ "type": "drop-shadow", "y": 6, "blur": 18, "color": "@shadow" }],
+      "children": [
+        { "type": "use", "component": "sea-caustics" },
+        { "type": "use", "component": "sea-sand" },
+        { "type": "use", "component": "sea-foam" },
+        { "type": "use", "component": "sea-glass", "inset": ["auto", 22, 1, "auto"] },
+        { "type": "use", "component": "sea-sparkle", "inset": ["auto", "auto", 3, 120] },
+        { "type": "use", "component": "sea-sparkle-late", "inset": ["auto", "auto", 7, 340] },
+        { "type": "use", "component": "top_line" },
+        { "type": "frame", "when": "candidates", "align_self": "stretch", "padding": [2, 8, 0, 8], "gap": 14,
+          "children": [
+            { "type": "repeat", "bind": "candidates", "component": "item" },
+            { "type": "frame", "when": "page", "margin": [0, -5, 0, "auto"], "padding": [0, 0, 0, 5],
+              "children": [{ "type": "use", "component": "pager", "margin": [10, 0, 0, 0] }] }
+          ] },
+        { "type": "annotation", "bind": "highlighted.annotation", "when": "highlighted.annotation|annotation_slot",
+          "font": "annotation", "gloss": "@gloss", "fresh": "@fresh", "faint": "@faint",
+          "margin": [3, -5, 0, 5], "padding": [0, 0, 2, 0] }
+      ]
+    },
+    "strip": { "fill": "@surface" }
+  },
+
+  "status": {
+    "root": {
+      "type": "frame", "padding": [10, 12, 14, 12], "radius": 12,
+      "fill": { "linear": 180, "stops": ["@sea_top", ["@sea_mid", 0.4], ["@sea_low", 0.72], "@sea_low"] },
+      "effects": [{ "type": "drop-shadow", "y": 4, "blur": 10, "color": "@shadow" }],
+      "children": [
+        { "type": "use", "component": "sea-caustics" },
+        { "type": "use", "component": "sea-sand", "height": 12 },
+        { "type": "use", "component": "sea-foam", "height": 12 },
+        { "type": "repeat", "bind": "cells", "component": "sea-status-cell" }
+      ]
+    }
+  },
+
+  "panel": {
+    "radius": 12, "padding": 16, "cell_radius": 10, "pill_radius": 10,
+    "background": { "linear": 180, "stops": ["@sea_top", ["@sea_mid", 0.4], ["@sea_low", 0.72], "@sea_low"] },
+    "pill_fill": { "light": { "image": "images/glass-light.svg" }, "dark": { "image": "images/glass-dark.svg" } }, "pill_text": "@hl_text",
+    "highlight": { "light": { "image": "images/glass-light.svg" }, "dark": { "image": "images/glass-dark.svg" } }, "highlight_text": "@hl_text",
+    "underline_color": "@accent", "divider": "@separator",
+    "effects": [{ "type": "drop-shadow", "y": 6, "blur": 18, "color": "@shadow" }],
+    "decorations": {
+      "back": [
+        { "type": "use", "component": "sea-caustics" },
+        { "type": "use", "component": "sea-sand" },
+        { "type": "use", "component": "sea-foam" },
+        { "type": "use", "component": "sea-sparkle", "inset": ["auto", "auto", 3, 150] },
+        { "type": "use", "component": "sea-sparkle-late", "inset": ["auto", "auto", 7, 330] }
+      ],
+      "front": [
+        { "type": "use", "component": "sea-glass", "inset": ["auto", 18, 1, "auto"] }
+      ]
+    }
+  },
+
+  "keyboard": {
+    "radius": 12, "padding": 16,
+    "background": { "linear": 180, "stops": ["@sea_top", ["@sea_mid", 0.4], ["@sea_low", 0.72], "@sea_low"] },
+    "key_fill": { "light": "#ffffff8c", "dark": "#ffffff12" },
+    "next_fill": { "light": "#f6fcfc", "dark": "#ffffff29" },
+    "next_text": "@text",
+    "pressed_fill": { "light": { "image": "images/glass-light.svg" }, "dark": { "image": "images/glass-dark.svg" } },
+    "pressed_text": "#ffffff",
+    "dimmed_fill": { "light": "#ffffff2e", "dark": "#ffffff08" },
+    "initial": "@fresh",
+    "effects": [{ "type": "drop-shadow", "y": 6, "blur": 18, "color": "@shadow" }],
+    "decorations": {
+      "back": [
+        { "type": "use", "component": "sea-caustics" },
+        { "type": "use", "component": "sea-sand" },
+        { "type": "use", "component": "sea-foam" },
+        { "type": "use", "component": "sea-sparkle", "inset": ["auto", "auto", 3, 180] }
+      ],
+      "front": [
+        { "type": "use", "component": "sea-glass", "inset": ["auto", 22, 1, "auto"] }
+      ]
+    }
+  }
+}
