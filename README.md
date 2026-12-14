@@ -57,6 +57,7 @@ themes/my-theme/
   - `description`：一句话介绍，不超过 80 字
   - `version`：主题自己的版本号，如 `1.0.0`，更新时递增
   - `tags`：可选，字符串数组，如 `["深色", "简约"]`
+  - `min_qingjian`：用到了较新的写法时必填，写能正确显示这个主题的最低青简版本，如 `"0.4.2"`。官网按它标出需要的版本，青简 0.4.2 起导入时也会检查。`tools/check.py` 认得这些写法：图片平铺 `"repeat": "round"`、按浅色 / 深色分开写的图片或渐变填充（0.4.2 起），分文件写、JPG / WebP 图片（0.4.1 起）；用到了却没写或写低了会报错
 - **分文件**（可选，青简 0.4.1 起）：`candidates.json`、`status.json`、`panel.json`、`keyboard.json`、`menu.json` 分别写 `theme.json` 里的 `windows`、`status`、`panel`、`keyboard`、`menu`，文件里直接写那一节的内容，合并到 `theme.json` 上。`meta` 一定写在 `theme.json` 里。
 - **图片**：只引用主题文件夹里的相对路径。
 - **字体**：一般写系统字体或常见字体的名字。风格离不开某个字体时（比如像素字体）可以放进 `fonts/`：只收 OFL 这类允许再分发的字体，同目录附上许可证全文（`OFL.txt`、`LICENSE` 等）；可以裁掉用不到的字缩小体积，字体算进整个主题的大小。

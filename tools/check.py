@@ -90,6 +90,40 @@ def image_refs(node):
             yield from image_refs(value)
 
 
+def version_key(text):
+    """`0.4.2` → (0, 4, 2)，用来比大小。"""
+    return tuple(int(part) for part in text.split("."))
+
+
+def is_fill(node):
+    """填充（图片 / 渐变）是对象；单纯的颜色是字符串。"""
+    return isinstance(node, dict) and ("image" in node or "stops" in node or "linear" in node or "radial" in node)
+
+
+def newer_features(data, surface_files, image_files):
+    """主题用到的较新写法，返回 [(最低青简版本, 说明)]。旧版青简读到这些写法会解析失败或画不对，所以 meta.min_qingjian 至少要写到这里列的版本。"""
+    found = []
+
+    def walk(node):
+        if isinstance(node, dict):
+            if node.get("repeat") == "round":
+                found.append(("0.4.2", '图片平铺 "repeat": "round"'))
+            if set(node) == {"light", "dark"} and any(is_fill(v) for v in node.values()):
+                found.append(("0.4.2", '按浅色 / 深色分开写的图片或渐变填充'))
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    walk(data)
+    if surface_files:
+        found.append(("0.4.1", f"分文件写显示面（{'、'.join(surface_files)}）"))
+    if any(f.suffix.lower() in {".jpg", ".jpeg", ".webp"} for f in image_files):
+        found.append(("0.4.1", "JPG / WebP 图片"))
+    return found
+
+
 class Theme:
     def __init__(self, path):
         self.path = path
@@ -182,6 +216,7 @@ class Theme:
             self.error(f"meta.description 不超过 {MAX_DESCRIPTION} 字，长介绍写在 README.md")
         if isinstance(meta.get("version"), str) and not VERSION_PATTERN.match(meta["version"]):
             self.error("meta.version 写成 1.0.0 这样的三段数字")
+        self.check_min_qingjian(meta, [data, *surfaces])
         tags = meta.get("tags", [])
         if not isinstance(tags, list) or not all(isinstance(t, str) for t in tags):
             self.error("meta.tags 是字符串数组")
@@ -193,6 +228,22 @@ class Theme:
                 self.error(f"图片路径要写主题目录里的相对路径：{ref}")
             elif not target.is_file():
                 self.error(f"引用的图片不存在：{ref}")
+
+    def check_min_qingjian(self, meta, sections):
+        surface_files = [name for name in SURFACE_FILES if (self.path / name).is_file()]
+        images = [f for f in (self.path / "images").rglob("*") if f.is_file()] if (self.path / "images").is_dir() else []
+        features = newer_features(sections, surface_files, images)
+        declared = meta.get("min_qingjian")
+        if declared is not None and (not isinstance(declared, str) or not VERSION_PATTERN.match(declared)):
+            self.error(f'meta.min_qingjian 写成 "0.4.2" 这样的三段数字，现在是 {declared!r}')
+            return
+        if not features:
+            return
+        needed, _ = max(features, key=lambda f: version_key(f[0]))
+        if declared is None or version_key(declared) < version_key(needed):
+            uses = "；".join(f"{text}（青简 {version} 起）" for version, text in sorted(set(features), key=lambda f: version_key(f[0]), reverse=True))
+            now = f"现在写的是 {declared}" if declared else "现在没写"
+            self.error(f'用到了 {uses}，meta.min_qingjian 至少要写 "{needed}"，{now}')
 
     def check_readme(self):
         file = self.path / "README.md"
@@ -244,6 +295,7 @@ class Theme:
             "license": meta.get("license"),
             "description": meta.get("description"),
             "version": meta.get("version"),
+            "min_qingjian": meta.get("min_qingjian"),
             "tags": meta.get("tags", []),
             "appearance": meta.get("appearance"),
             "example": self.example,
