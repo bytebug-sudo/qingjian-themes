@@ -1,0 +1,337 @@
+{
+  "extends": "qingjian",
+  "schema": 1,
+  "meta": {
+    "id": "bamboo-winter",
+    "name": "竹里·冬",
+    "author": "青简",
+    "license": "GPL-3.0-or-later",
+    "description": "竹里四时之冬：雪后的竹林，枝叶压着雪，积雪不时从枝头滑落，细雪慢慢飘；竹根边一枝红梅。高亮是带霜花的冰蓝",
+    "version": "0.1.0",
+    "min_qingjian": "0.4.2",
+    "tags": ["清冷", "风景", "插画", "竹里四时"]
+  },
+
+  "variables": {
+    "text": { "light": "#1f2a33", "dark": "#e6edf3" },
+    "gloss": { "light": "#4c5c69", "dark": "#adbccb" },
+    "faint": { "light": "#8d9cab", "dark": "#74879a" },
+    "fresh": { "light": "#b8384c", "dark": "#f08a98" },
+    "cloud": { "light": "#38668f", "dark": "#a2c6ea" },
+    "status_accent": { "light": "#b8384c", "dark": "#f08a98" },
+    "diff": { "light": "#b9434b", "dark": "#ff929a" },
+    "surface": { "light": "#e8eef3", "dark": "#151e28" },
+    "accent": "#5e86a8",
+    "key": { "light": "#00000008", "dark": "#ffffff0d" },
+    "dim": { "light": "#00000026", "dark": "#ffffff2e" },
+    "shadow": { "light": "#2a3e5240", "dark": "#000000b0" },
+    "separator": { "light": "#1f30401a", "dark": "#ffffff1f" },
+
+    "sky_top": { "light": "#f5f8fb", "dark": "#0d141c" },
+    "sky_mid": { "light": "#e7eef4", "dark": "#141e29" },
+    "sky_low": { "light": "#d4dfe8", "dark": "#1f2c3a" },
+
+    "hl_shadow": { "light": "#46698c59", "dark": "#00000066" },
+    "hl_text": "#ffffff",
+    "hl_gloss": "#ffffffe0",
+    "hl_faint": "#ffffffb8",
+    "hl_fresh": "#ffe0e6",
+    "hl_cloud": "#e4f2ff",
+    "hl_diff": "#ffe4e4"
+  },
+
+  "components": {
+    "winter-highlight": {
+      "type": "frame", "id": "highlight", "transition": { "duration": 160, "easing": "ease-out" },
+      "when": "highlighted", "radius": 8,
+      "fill": { "light": { "image": "images/ice-hl-light.svg" }, "dark": { "image": "images/ice-hl-dark.svg" } },
+      "effects": [
+        { "type": "drop-shadow", "y": 2, "blur": 8, "color": "@hl_shadow" },
+        { "type": "inner-shadow", "y": 1, "blur": 1, "color": "#ffffff40" }
+      ],
+      "children": [
+        { "type": "frame", "position": "absolute", "inset": [1, 2, "auto", "auto"], "width": 22, "height": 12,
+          "fill": { "image": "images/frost.svg" } }
+      ]
+    },
+
+    "winter-grove": {
+      "type": "frame", "position": "absolute", "inset": ["auto", 0, 0, 0], "height": 66, "radius": 12,
+      "fill": { "light": { "image": "images/grove-light.svg", "repeat": "round" }, "dark": { "image": "images/grove-dark.svg", "repeat": "round" } }
+    },
+
+    "winter-haze": {
+      "type": "frame", "position": "absolute", "inset": ["auto", 10, 4, 10], "height": 36,
+      "fill": { "light": { "image": "images/haze-light.svg" }, "dark": { "image": "images/haze-dark.svg" } },
+      "animation": {
+        "duration": 9000, "easing": "ease-in-out",
+        "keyframes": [{ "at": 0, "x": -5 }, { "at": 0.5, "x": 5 }, { "at": 1, "x": -5 }]
+      }
+    },
+
+    "winter-ground": {
+      "type": "frame", "position": "absolute", "inset": ["auto", 0, 0, 0], "height": 15, "radius": 12,
+      "fill": { "light": { "image": "images/ground-light.svg", "repeat": "round" }, "dark": { "image": "images/ground-dark.svg", "repeat": "round" } }
+    },
+
+    "winter-grain": {
+      "type": "frame", "position": "absolute", "inset": [0, 0, 0, 0], "radius": 12,
+      "fill": { "image": "images/grain.svg", "repeat": "round" }, "opacity": 0.4
+    },
+
+    "winter-flake-a": {
+      "type": "frame", "position": "absolute", "width": 6, "height": 6,
+      "fill": { "light": { "image": "images/flake-light.svg" }, "dark": { "image": "images/flake-dark.svg" } },
+      "animation": {
+        "duration": 12000, "easing": "ease-in-out",
+        "keyframes": [
+          { "at": 0, "x": 5, "y": 46, "opacity": 1 },
+          { "at": 0.22, "x": -3, "y": 68 },
+          { "at": 0.4, "x": 1, "y": 86, "opacity": 1 },
+          { "at": 0.46, "x": 2, "y": 90, "opacity": 0 },
+          { "at": 0.47, "x": 0, "y": 0, "opacity": 0 },
+          { "at": 0.54, "x": 3, "y": 7, "opacity": 1 },
+          { "at": 0.77, "x": -5, "y": 26 },
+          { "at": 1, "x": 5, "y": 46, "opacity": 1 }
+        ]
+      }
+    },
+
+    "winter-flake-b": {
+      "type": "frame", "position": "absolute", "width": 6, "height": 6,
+      "fill": { "light": { "image": "images/flake-light.svg" }, "dark": { "image": "images/flake-dark.svg" } },
+      "animation": {
+        "duration": 15000, "easing": "ease-in-out",
+        "keyframes": [
+          { "at": 0, "x": 3, "y": 46, "opacity": 1 },
+          { "at": 0.22, "x": -5, "y": 68 },
+          { "at": 0.4, "x": 1, "y": 86, "opacity": 1 },
+          { "at": 0.46, "x": 2, "y": 90, "opacity": 0 },
+          { "at": 0.47, "x": 0, "y": 0, "opacity": 0 },
+          { "at": 0.54, "x": 5, "y": 7, "opacity": 1 },
+          { "at": 0.77, "x": -3, "y": 26 },
+          { "at": 1, "x": 3, "y": 46, "opacity": 1 }
+        ]
+      }
+    },
+
+    "winter-flake-c": {
+      "type": "frame", "position": "absolute", "width": 6, "height": 6,
+      "fill": { "light": { "image": "images/flake-light.svg" }, "dark": { "image": "images/flake-dark.svg" } },
+      "animation": {
+        "duration": 18000, "easing": "ease-in-out",
+        "keyframes": [
+          { "at": 0, "x": 6, "y": 46, "opacity": 1 },
+          { "at": 0.22, "x": -4, "y": 68 },
+          { "at": 0.4, "x": 1, "y": 86, "opacity": 1 },
+          { "at": 0.46, "x": 2, "y": 90, "opacity": 0 },
+          { "at": 0.47, "x": 0, "y": 0, "opacity": 0 },
+          { "at": 0.54, "x": 4, "y": 7, "opacity": 1 },
+          { "at": 0.77, "x": -6, "y": 26 },
+          { "at": 1, "x": 6, "y": 46, "opacity": 1 }
+        ]
+      }
+    },
+
+    "winter-clump": {
+      "type": "frame", "position": "absolute", "width": 10, "height": 6,
+      "fill": { "light": { "image": "images/clump-light.svg" }, "dark": { "image": "images/clump-dark.svg" } },
+      "animation": {
+        "duration": 10000, "easing": "ease-in",
+        "keyframes": [
+          { "at": 0, "x": 0, "y": 0, "rotate": 0, "opacity": 1 },
+          { "at": 0.68, "x": 0, "y": 0, "rotate": 0, "opacity": 1 },
+          { "at": 0.7, "x": -0.6, "y": 0.4, "rotate": -8, "opacity": 1 },
+          { "at": 0.78, "x": -3, "y": 34, "rotate": -30, "opacity": 0.8 },
+          { "at": 0.8, "x": -3, "y": 38, "rotate": -30, "opacity": 0 },
+          { "at": 0.86, "x": 0, "y": 0, "rotate": 0, "opacity": 0 },
+          { "at": 1, "x": 0, "y": 0, "rotate": 0, "opacity": 1 }
+        ]
+      }
+    },
+
+    "winter-plum": {
+      "type": "frame", "position": "absolute", "width": 64, "height": 44,
+      "fill": { "light": { "image": "images/plum-light.svg" }, "dark": { "image": "images/plum-dark.svg" } }
+    },
+
+    "winter-culms": {
+      "type": "frame", "position": "absolute", "width": 64, "height": 116,
+      "fill": { "light": { "image": "images/culms-light.svg" }, "dark": { "image": "images/culms-dark.svg" } }
+    },
+
+    "winter-leaves-a": {
+      "type": "frame", "position": "absolute", "width": 46, "height": 40,
+      "fill": { "light": { "image": "images/leaves-a-light.svg" }, "dark": { "image": "images/leaves-a-dark.svg" } },
+      "animation": {
+        "duration": 4600, "easing": "ease-in-out",
+        "keyframes": [{ "at": 0, "rotate": 0 }, { "at": 0.5, "rotate": -4, "x": -1, "y": 1 }, { "at": 1, "rotate": 0 }]
+      }
+    },
+
+    "winter-leaves-b": {
+      "type": "frame", "position": "absolute", "width": 46, "height": 40,
+      "fill": { "light": { "image": "images/leaves-b-light.svg" }, "dark": { "image": "images/leaves-b-dark.svg" } },
+      "animation": {
+        "duration": 3800, "easing": "ease-in-out",
+        "keyframes": [{ "at": 0, "rotate": 1 }, { "at": 0.45, "rotate": 4, "x": 1, "y": 1 }, { "at": 1, "rotate": 1 }]
+      }
+    },
+
+    "row": {
+      "type": "frame",
+      "children": [
+        { "type": "use", "component": "winter-highlight", "span": "row", "margin": [1, -6, 1, -6] },
+        { "type": "text", "bind": "index", "font": "index", "margin": [7, 0, 0, 0],
+          "color": { "if": "highlighted", "then": "@hl_faint", "else": "@faint" } },
+        { "type": "use", "component": "word", "margin": [4, 0, 0, 8] },
+        { "type": "annotation", "bind": "annotation", "when": "annotations", "font": "annotation",
+          "gloss": { "if": "highlighted", "then": "@hl_gloss", "else": "@gloss" },
+          "fresh": { "if": "highlighted", "then": "@hl_fresh", "else": "@fresh" },
+          "faint": { "if": "highlighted", "then": "@hl_faint", "else": "@faint" },
+          "margin": [8, 0, 0, 8] }
+      ]
+    },
+
+    "item": {
+      "type": "frame", "padding": [3, 0, 5, 0],
+      "children": [
+        { "type": "use", "component": "winter-highlight", "position": "absolute", "inset": [0, -8, 0, -8] },
+        { "type": "text", "bind": "index", "font": "index", "margin": [8, 3, 0, 0],
+          "color": { "if": "highlighted", "then": "@hl_faint", "else": "@faint" } },
+        { "type": "use", "component": "word", "margin": [4, 0, 0, 0] }
+      ]
+    },
+
+    "winter-status-cell": {
+      "type": "frame", "align_self": "center",
+      "children": [
+        { "type": "frame", "when": "!first", "width": 1, "height": 14, "align_self": "center", "fill": "@separator" },
+        { "type": "frame", "when": "!gear", "height": 24, "padding": [3, 9, 3, 9],
+          "children": [
+            { "type": "text", "bind": "text", "font": { "base": "candidate", "size": 14, "line_height": 18 },
+              "color": { "if": "emphasized", "then": "@status_accent", "else": "@gloss" } }
+          ] },
+        { "type": "frame", "when": "gear", "height": 24, "padding": [5, 8, 5, 8],
+          "children": [{ "type": "icon", "icon": "gear", "size": 14, "color": "@gloss" }] }
+      ]
+    }
+  },
+
+  "windows": {
+    "vertical": {
+      "type": "frame", "direction": "column", "padding": [16, 18, 34, 18], "min_width": 210, "radius": 12,
+      "fill": { "linear": 180, "stops": ["@sky_top", ["@sky_mid", 0.5], "@sky_low"] },
+      "effects": [{ "type": "drop-shadow", "y": 6, "blur": 18, "color": "@shadow" }],
+      "children": [
+        { "type": "use", "component": "winter-grove" },
+        { "type": "use", "component": "winter-haze" },
+        { "type": "use", "component": "winter-ground" },
+        { "type": "use", "component": "winter-grain" },
+        { "type": "use", "component": "winter-plum", "inset": ["auto", "auto", 4, 4], "width": 48, "height": 33 },
+        { "type": "use", "component": "winter-culms", "inset": ["auto", -10, 0, "auto"], "width": 45, "height": 82 },
+        { "type": "use", "component": "winter-leaves-b", "inset": ["auto", 4, 62, "auto"], "width": 32, "height": 28 },
+        { "type": "frame", "position": "absolute", "inset": [0, 0, 0, 0], "radius": 12, "clip": true, "children": [
+          { "type": "use", "component": "winter-flake-a", "inset": ["auto", 60, 110, "auto"] },
+          { "type": "use", "component": "winter-flake-b", "inset": ["auto", "auto", 140, 90] },
+          { "type": "use", "component": "winter-flake-c", "inset": ["auto", 120, 200, "auto"] },
+          { "type": "use", "component": "winter-flake-a", "inset": ["auto", "auto", 250, 40] }
+        ] },
+        { "type": "use", "component": "top_line", "margin": [0, 20, 0, 0] },
+        { "type": "frame", "when": "candidates", "table": { "row_height": 30 }, "align_self": "stretch",
+          "children": [{ "type": "repeat", "bind": "candidates", "component": "row" }] },
+        { "type": "use", "component": "pager", "align_self": "end", "margin": [4, 40, 0, 0] }
+      ]
+    },
+    "horizontal": {
+      "type": "frame", "direction": "column", "padding": [16, 64, 22, 20], "radius": 12,
+      "fill": { "linear": 180, "stops": ["@sky_top", ["@sky_mid", 0.5], "@sky_low"] },
+      "effects": [{ "type": "drop-shadow", "y": 6, "blur": 18, "color": "@shadow" }],
+      "children": [
+        { "type": "use", "component": "winter-grove" },
+        { "type": "use", "component": "winter-haze" },
+        { "type": "use", "component": "winter-ground" },
+        { "type": "use", "component": "winter-grain" },
+        { "type": "use", "component": "winter-plum", "inset": ["auto", 56, 4, "auto"] },
+        { "type": "use", "component": "winter-culms", "inset": ["auto", -6, 0, "auto"] },
+        { "type": "use", "component": "winter-leaves-a", "inset": ["auto", 40, 17, "auto"] },
+        { "type": "use", "component": "winter-leaves-b", "inset": ["auto", -24, 55, "auto"] },
+        { "type": "frame", "position": "absolute", "inset": [0, 0, 0, 0], "radius": 12, "clip": true, "children": [
+          { "type": "use", "component": "winter-flake-a", "inset": [10, 120, "auto", "auto"] },
+          { "type": "use", "component": "winter-flake-b", "inset": [6, 300, "auto", "auto"] },
+          { "type": "use", "component": "winter-flake-c", "inset": [14, "auto", "auto", 260] },
+          { "type": "use", "component": "winter-flake-a", "inset": [4, "auto", "auto", 420] },
+          { "type": "use", "component": "winter-flake-b", "inset": [8, "auto", "auto", 60] },
+          { "type": "use", "component": "winter-flake-c", "inset": [2, 200, "auto", "auto"] }
+        ] },
+        { "type": "use", "component": "winter-clump", "inset": ["auto", 65, 42, "auto"] },
+        { "type": "use", "component": "top_line" },
+        { "type": "frame", "when": "candidates", "align_self": "stretch", "padding": [2, 8, 0, 8], "gap": 14,
+          "children": [
+            { "type": "repeat", "bind": "candidates", "component": "item" },
+            { "type": "frame", "when": "page", "margin": [0, -5, 0, "auto"], "padding": [0, 0, 0, 5],
+              "children": [{ "type": "use", "component": "pager", "margin": [10, 0, 0, 0] }] }
+          ] },
+        { "type": "annotation", "bind": "highlighted.annotation", "when": "highlighted.annotation|annotation_slot",
+          "font": "annotation", "gloss": "@gloss", "fresh": "@fresh", "faint": "@faint",
+          "margin": [3, -5, 0, 5], "padding": [0, 0, 2, 0] }
+      ]
+    },
+    "strip": { "fill": "@surface" }
+  },
+
+  "status": {
+    "root": {
+      "type": "frame", "padding": [10, 12, 12, 12], "radius": 12,
+      "fill": { "linear": 180, "stops": ["@sky_top", ["@sky_mid", 0.5], "@sky_low"] },
+      "effects": [{ "type": "drop-shadow", "y": 4, "blur": 10, "color": "@shadow" }],
+      "children": [
+        { "type": "use", "component": "winter-grove", "height": 34 },
+        { "type": "use", "component": "winter-ground", "height": 8 },
+        { "type": "use", "component": "winter-grain" },
+        { "type": "repeat", "bind": "cells", "component": "winter-status-cell" }
+      ]
+    }
+  },
+
+  "panel": {
+    "radius": 12, "padding": 16, "cell_radius": 8, "pill_radius": 8,
+    "background": { "linear": 180, "stops": ["@sky_top", ["@sky_mid", 0.5], "@sky_low"] },
+    "pill_fill": { "light": { "image": "images/ice-hl-light.svg" }, "dark": { "image": "images/ice-hl-dark.svg" } }, "pill_text": "@hl_text",
+    "highlight": { "light": { "image": "images/ice-hl-light.svg" }, "dark": { "image": "images/ice-hl-dark.svg" } }, "highlight_text": "@hl_text",
+    "underline_color": "@accent", "divider": "@separator",
+    "effects": [{ "type": "drop-shadow", "y": 6, "blur": 18, "color": "@shadow" }],
+    "decorations": {
+      "back": [
+        { "type": "use", "component": "winter-grove" },
+        { "type": "use", "component": "winter-haze" },
+        { "type": "use", "component": "winter-ground" },
+        { "type": "use", "component": "winter-grain" },
+        { "type": "use", "component": "winter-plum", "inset": ["auto", "auto", 4, 200] },
+        { "type": "use", "component": "winter-flake-a", "inset": ["auto", 140, 100, "auto"] },
+        { "type": "use", "component": "winter-flake-c", "inset": ["auto", "auto", 90, 320] }
+      ]
+    }
+  },
+
+  "keyboard": {
+    "radius": 12, "padding": 16,
+    "background": { "linear": 180, "stops": ["@sky_top", ["@sky_mid", 0.5], "@sky_low"] },
+    "key_fill": { "light": "#ffffff8c", "dark": "#ffffff12" },
+    "next_fill": { "light": "#fbfdff", "dark": "#ffffff2b" },
+    "next_text": "@text",
+    "pressed_fill": { "light": { "image": "images/ice-hl-light.svg" }, "dark": { "image": "images/ice-hl-dark.svg" } }, "pressed_text": "#ffffff",
+    "dimmed_fill": { "light": "#ffffff2e", "dark": "#ffffff08" },
+    "initial": "@fresh",
+    "effects": [{ "type": "drop-shadow", "y": 6, "blur": 18, "color": "@shadow" }],
+    "decorations": {
+      "back": [
+        { "type": "use", "component": "winter-grove" },
+        { "type": "use", "component": "winter-haze" },
+        { "type": "use", "component": "winter-ground" },
+        { "type": "use", "component": "winter-grain" },
+        { "type": "use", "component": "winter-flake-b", "inset": ["auto", 200, 100, "auto"] }
+      ]
+    }
+  }
+}

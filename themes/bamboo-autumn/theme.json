@@ -1,0 +1,352 @@
+{
+  "extends": "qingjian",
+  "schema": 1,
+  "meta": {
+    "id": "bamboo-autumn",
+    "name": "竹里·秋",
+    "author": "青简",
+    "license": "GPL-3.0-or-later",
+    "description": "竹里四时之秋：午后斜阳穿过泛黄的竹林，竹叶一片片飘落，一行雁从天上飞过；入夜一轮圆月。高亮是琥珀暖黄",
+    "version": "0.1.0",
+    "min_qingjian": "0.4.2",
+    "tags": ["温暖", "风景", "插画", "竹里四时"]
+  },
+
+  "variables": {
+    "text": { "light": "#33281a", "dark": "#ece6da" },
+    "gloss": { "light": "#5e4f38", "dark": "#bdb3a0" },
+    "faint": { "light": "#a08e70", "dark": "#857c6c" },
+    "fresh": { "light": "#a4581c", "dark": "#f0b96a" },
+    "cloud": { "light": "#3f6890", "dark": "#a6c4e2" },
+    "status_accent": { "light": "#a4581c", "dark": "#f0b96a" },
+    "diff": { "light": "#b9434b", "dark": "#ff929a" },
+    "surface": { "light": "#f4e8cc", "dark": "#1a1c24" },
+    "accent": "#cc8a32",
+    "key": { "light": "#00000008", "dark": "#ffffff0d" },
+    "dim": { "light": "#00000026", "dark": "#ffffff2e" },
+    "shadow": { "light": "#5a401a40", "dark": "#000000b0" },
+    "separator": { "light": "#4a36141a", "dark": "#ffffff1f" },
+
+    "sky_top": { "light": "#fcf7ea", "dark": "#0d121d" },
+    "sky_mid": { "light": "#f6e9cc", "dark": "#161c29" },
+    "sky_low": { "light": "#ebd29f", "dark": "#262630" },
+
+    "hl_shadow": { "light": "#a9651f59", "dark": "#00000066" },
+    "hl_text": "#ffffff",
+    "hl_gloss": "#ffffffe0",
+    "hl_faint": "#ffffffb8",
+    "hl_fresh": "#fff3c4",
+    "hl_cloud": "#e4f2ff",
+    "hl_diff": "#ffe4e4"
+  },
+
+  "components": {
+    "autumn-highlight": {
+      "type": "frame", "id": "highlight", "transition": { "duration": 160, "easing": "ease-out" },
+      "when": "highlighted", "radius": 8,
+      "fill": { "light": { "image": "images/amber-hl-light.svg" }, "dark": { "image": "images/amber-hl-dark.svg" } },
+      "effects": [
+        { "type": "drop-shadow", "y": 2, "blur": 8, "color": "@hl_shadow" },
+        { "type": "inner-shadow", "y": 1, "blur": 1, "color": "#ffffff40" }
+      ]
+    },
+
+    "autumn-grove": {
+      "type": "frame", "position": "absolute", "inset": ["auto", 0, 0, 0], "height": 66, "radius": 12,
+      "fill": { "light": { "image": "images/grove-light.svg", "repeat": "round" }, "dark": { "image": "images/grove-dark.svg", "repeat": "round" } }
+    },
+
+    "autumn-haze": {
+      "type": "frame", "position": "absolute", "inset": ["auto", 10, 4, 10], "height": 36,
+      "fill": { "light": { "image": "images/haze-light.svg" }, "dark": { "image": "images/haze-dark.svg" } },
+      "animation": {
+        "duration": 9000, "easing": "ease-in-out",
+        "keyframes": [{ "at": 0, "x": -5 }, { "at": 0.5, "x": 5 }, { "at": 1, "x": -5 }]
+      }
+    },
+
+    "autumn-ground": {
+      "type": "frame", "position": "absolute", "inset": ["auto", 0, 0, 0], "height": 15, "radius": 12,
+      "fill": { "light": { "image": "images/ground-light.svg", "repeat": "round" }, "dark": { "image": "images/ground-dark.svg", "repeat": "round" } }
+    },
+
+    "autumn-grain": {
+      "type": "frame", "position": "absolute", "inset": [0, 0, 0, 0], "radius": 12,
+      "fill": { "image": "images/grain.svg", "repeat": "round" }, "opacity": 0.4
+    },
+
+    "autumn-beams": {
+      "type": "frame", "position": "absolute", "inset": [0, 0, 0, 0], "radius": 12,
+      "fill": { "light": { "image": "images/beams.svg" }, "dark": "#00000000" },
+      "animation": {
+        "duration": 7000, "easing": "ease-in-out",
+        "keyframes": [{ "at": 0, "opacity": 0.75 }, { "at": 0.5, "opacity": 0.4 }, { "at": 1, "opacity": 0.75 }]
+      }
+    },
+
+    "autumn-moon": {
+      "type": "frame", "position": "absolute", "width": 48, "height": 48,
+      "fill": { "light": "#00000000", "dark": { "image": "images/moon.svg" } }
+    },
+
+    "autumn-geese": {
+      "type": "frame", "position": "absolute", "width": 52, "height": 20,
+      "fill": { "light": { "image": "images/geese-light.svg" }, "dark": { "image": "images/geese-dark.svg" } },
+      "animation": {
+        "duration": 26000, "easing": "linear",
+        "keyframes": [
+          { "at": 0, "x": -60, "y": 0, "opacity": 1 },
+          { "at": 0.3, "x": -170, "y": 1 },
+          { "at": 0.6, "x": -280, "y": -1, "opacity": 1 },
+          { "at": 0.68, "x": -310, "y": 0, "opacity": 0 },
+          { "at": 0.69, "x": 0, "y": 0, "opacity": 0 },
+          { "at": 0.76, "x": -26, "y": -1, "opacity": 1 },
+          { "at": 1, "x": -60, "y": 0, "opacity": 1 }
+        ]
+      }
+    },
+
+    "autumn-fall-a": {
+      "type": "frame", "position": "absolute", "width": 16, "height": 6,
+      "fill": { "light": { "image": "images/fall-1-light.svg" }, "dark": { "image": "images/fall-1-dark.svg" } },
+      "animation": {
+        "duration": 9000, "easing": "ease-in-out",
+        "keyframes": [
+          { "at": 0, "x": 7, "y": 46, "rotate": 160, "opacity": 1 },
+          { "at": 0.22, "x": -5, "y": 68, "rotate": 200 },
+          { "at": 0.38, "x": 2, "y": 84, "rotate": 170, "opacity": 1 },
+          { "at": 0.46, "x": 3, "y": 88, "rotate": 175, "opacity": 0 },
+          { "at": 0.47, "x": 0, "y": 0, "rotate": 0, "opacity": 0 },
+          { "at": 0.54, "x": 5, "y": 7, "rotate": 35, "opacity": 1 },
+          { "at": 0.77, "x": -7, "y": 28, "rotate": -25 },
+          { "at": 1, "x": 7, "y": 46, "rotate": 160, "opacity": 1 }
+        ]
+      }
+    },
+
+    "autumn-fall-b": {
+      "type": "frame", "position": "absolute", "width": 16, "height": 6,
+      "fill": { "light": { "image": "images/fall-2-light.svg" }, "dark": { "image": "images/fall-2-dark.svg" } },
+      "animation": {
+        "duration": 11500, "easing": "ease-in-out",
+        "keyframes": [
+          { "at": 0, "x": 5, "y": 46, "rotate": 160, "opacity": 1 },
+          { "at": 0.22, "x": -7, "y": 68, "rotate": 200 },
+          { "at": 0.38, "x": 2, "y": 84, "rotate": 170, "opacity": 1 },
+          { "at": 0.46, "x": 3, "y": 88, "rotate": 175, "opacity": 0 },
+          { "at": 0.47, "x": 0, "y": 0, "rotate": 0, "opacity": 0 },
+          { "at": 0.54, "x": 7, "y": 7, "rotate": 35, "opacity": 1 },
+          { "at": 0.77, "x": -5, "y": 28, "rotate": -25 },
+          { "at": 1, "x": 5, "y": 46, "rotate": 160, "opacity": 1 }
+        ]
+      }
+    },
+
+    "autumn-fall-c": {
+      "type": "frame", "position": "absolute", "width": 16, "height": 6,
+      "fill": { "light": { "image": "images/fall-3-light.svg" }, "dark": { "image": "images/fall-3-dark.svg" } },
+      "animation": {
+        "duration": 13500, "easing": "ease-in-out",
+        "keyframes": [
+          { "at": 0, "x": 8, "y": 46, "rotate": 160, "opacity": 1 },
+          { "at": 0.22, "x": -4, "y": 68, "rotate": 200 },
+          { "at": 0.38, "x": 2, "y": 84, "rotate": 170, "opacity": 1 },
+          { "at": 0.46, "x": 3, "y": 88, "rotate": 175, "opacity": 0 },
+          { "at": 0.47, "x": 0, "y": 0, "rotate": 0, "opacity": 0 },
+          { "at": 0.54, "x": 4, "y": 7, "rotate": 35, "opacity": 1 },
+          { "at": 0.77, "x": -8, "y": 28, "rotate": -25 },
+          { "at": 1, "x": 8, "y": 46, "rotate": 160, "opacity": 1 }
+        ]
+      }
+    },
+
+    "autumn-foxtail": {
+      "type": "frame", "position": "absolute", "width": 56, "height": 40,
+      "fill": { "light": { "image": "images/foxtail-light.svg" }, "dark": { "image": "images/foxtail-dark.svg" } },
+      "animation": {
+        "duration": 4800, "easing": "ease-in-out",
+        "keyframes": [{ "at": 0, "rotate": 0, "x": 0 }, { "at": 0.5, "rotate": -3, "x": -1 }, { "at": 1, "rotate": 0, "x": 0 }]
+      }
+    },
+
+    "autumn-culms": {
+      "type": "frame", "position": "absolute", "width": 64, "height": 116,
+      "fill": { "light": { "image": "images/culms-light.svg" }, "dark": { "image": "images/culms-dark.svg" } }
+    },
+
+    "autumn-leaves-a": {
+      "type": "frame", "position": "absolute", "width": 46, "height": 40,
+      "fill": { "light": { "image": "images/leaves-a-light.svg" }, "dark": { "image": "images/leaves-a-dark.svg" } },
+      "animation": {
+        "duration": 4600, "easing": "ease-in-out",
+        "keyframes": [{ "at": 0, "rotate": 0 }, { "at": 0.5, "rotate": -4, "x": -1, "y": 1 }, { "at": 1, "rotate": 0 }]
+      }
+    },
+
+    "autumn-leaves-b": {
+      "type": "frame", "position": "absolute", "width": 46, "height": 40,
+      "fill": { "light": { "image": "images/leaves-b-light.svg" }, "dark": { "image": "images/leaves-b-dark.svg" } },
+      "animation": {
+        "duration": 3800, "easing": "ease-in-out",
+        "keyframes": [{ "at": 0, "rotate": 1 }, { "at": 0.45, "rotate": 4, "x": 1, "y": 1 }, { "at": 1, "rotate": 1 }]
+      }
+    },
+
+    "row": {
+      "type": "frame",
+      "children": [
+        { "type": "use", "component": "autumn-highlight", "span": "row", "margin": [1, -6, 1, -6] },
+        { "type": "text", "bind": "index", "font": "index", "margin": [7, 0, 0, 0],
+          "color": { "if": "highlighted", "then": "@hl_faint", "else": "@faint" } },
+        { "type": "use", "component": "word", "margin": [4, 0, 0, 8] },
+        { "type": "annotation", "bind": "annotation", "when": "annotations", "font": "annotation",
+          "gloss": { "if": "highlighted", "then": "@hl_gloss", "else": "@gloss" },
+          "fresh": { "if": "highlighted", "then": "@hl_fresh", "else": "@fresh" },
+          "faint": { "if": "highlighted", "then": "@hl_faint", "else": "@faint" },
+          "margin": [8, 0, 0, 8] }
+      ]
+    },
+
+    "item": {
+      "type": "frame", "padding": [3, 0, 5, 0],
+      "children": [
+        { "type": "use", "component": "autumn-highlight", "position": "absolute", "inset": [0, -8, 0, -8] },
+        { "type": "text", "bind": "index", "font": "index", "margin": [8, 3, 0, 0],
+          "color": { "if": "highlighted", "then": "@hl_faint", "else": "@faint" } },
+        { "type": "use", "component": "word", "margin": [4, 0, 0, 0] }
+      ]
+    },
+
+    "autumn-status-cell": {
+      "type": "frame", "align_self": "center",
+      "children": [
+        { "type": "frame", "when": "!first", "width": 1, "height": 14, "align_self": "center", "fill": "@separator" },
+        { "type": "frame", "when": "!gear", "height": 24, "padding": [3, 9, 3, 9],
+          "children": [
+            { "type": "text", "bind": "text", "font": { "base": "candidate", "size": 14, "line_height": 18 },
+              "color": { "if": "emphasized", "then": "@status_accent", "else": "@gloss" } }
+          ] },
+        { "type": "frame", "when": "gear", "height": 24, "padding": [5, 8, 5, 8],
+          "children": [{ "type": "icon", "icon": "gear", "size": 14, "color": "@gloss" }] }
+      ]
+    }
+  },
+
+  "windows": {
+    "vertical": {
+      "type": "frame", "direction": "column", "padding": [16, 18, 34, 18], "min_width": 210, "radius": 12,
+      "fill": { "linear": 180, "stops": ["@sky_top", ["@sky_mid", 0.5], "@sky_low"] },
+      "effects": [{ "type": "drop-shadow", "y": 6, "blur": 18, "color": "@shadow" }],
+      "children": [
+        { "type": "use", "component": "autumn-grove" },
+        { "type": "use", "component": "autumn-haze" },
+        { "type": "use", "component": "autumn-ground" },
+        { "type": "use", "component": "autumn-grain" },
+        { "type": "use", "component": "autumn-beams" },
+        { "type": "use", "component": "autumn-foxtail", "inset": ["auto", "auto", 2, 6], "width": 42, "height": 30 },
+        { "type": "use", "component": "autumn-culms", "inset": ["auto", -10, 0, "auto"], "width": 45, "height": 82 },
+        { "type": "use", "component": "autumn-leaves-b", "inset": ["auto", 4, 62, "auto"], "width": 32, "height": 28 },
+        { "type": "use", "component": "autumn-moon", "inset": [-8, 20, "auto", "auto"], "width": 40, "height": 40 },
+        { "type": "frame", "position": "absolute", "inset": [0, 0, 0, 0], "radius": 12, "clip": true, "children": [
+          { "type": "use", "component": "autumn-fall-a", "inset": ["auto", 60, 110, "auto"] },
+          { "type": "use", "component": "autumn-fall-b", "inset": ["auto", "auto", 140, 90] }
+        ] },
+        { "type": "use", "component": "top_line", "margin": [0, 20, 0, 0] },
+        { "type": "frame", "when": "candidates", "table": { "row_height": 30 }, "align_self": "stretch",
+          "children": [{ "type": "repeat", "bind": "candidates", "component": "row" }] },
+        { "type": "use", "component": "pager", "align_self": "end", "margin": [4, 40, 0, 0] }
+      ]
+    },
+    "horizontal": {
+      "type": "frame", "direction": "column", "padding": [16, 64, 22, 20], "radius": 12,
+      "fill": { "linear": 180, "stops": ["@sky_top", ["@sky_mid", 0.5], "@sky_low"] },
+      "effects": [{ "type": "drop-shadow", "y": 6, "blur": 18, "color": "@shadow" }],
+      "children": [
+        { "type": "use", "component": "autumn-grove" },
+        { "type": "use", "component": "autumn-haze" },
+        { "type": "use", "component": "autumn-ground" },
+        { "type": "use", "component": "autumn-grain" },
+        { "type": "use", "component": "autumn-beams" },
+        { "type": "use", "component": "autumn-foxtail", "inset": ["auto", 62, 1, "auto"] },
+        { "type": "use", "component": "autumn-culms", "inset": ["auto", -6, 0, "auto"] },
+        { "type": "use", "component": "autumn-leaves-a", "inset": ["auto", 40, 17, "auto"] },
+        { "type": "use", "component": "autumn-leaves-b", "inset": ["auto", -24, 55, "auto"] },
+        { "type": "use", "component": "autumn-moon", "inset": [-10, 200, "auto", "auto"] },
+        { "type": "frame", "position": "absolute", "inset": [0, 0, 0, 0], "radius": 12, "clip": true, "children": [
+          { "type": "use", "component": "autumn-geese", "inset": [2, 90, "auto", "auto"] },
+          { "type": "use", "component": "autumn-fall-a", "inset": [10, 120, "auto", "auto"] },
+          { "type": "use", "component": "autumn-fall-b", "inset": [6, 300, "auto", "auto"] },
+          { "type": "use", "component": "autumn-fall-c", "inset": [14, "auto", "auto", 260] }
+        ] },
+        { "type": "use", "component": "top_line" },
+        { "type": "frame", "when": "candidates", "align_self": "stretch", "padding": [2, 8, 0, 8], "gap": 14,
+          "children": [
+            { "type": "repeat", "bind": "candidates", "component": "item" },
+            { "type": "frame", "when": "page", "margin": [0, -5, 0, "auto"], "padding": [0, 0, 0, 5],
+              "children": [{ "type": "use", "component": "pager", "margin": [10, 0, 0, 0] }] }
+          ] },
+        { "type": "annotation", "bind": "highlighted.annotation", "when": "highlighted.annotation|annotation_slot",
+          "font": "annotation", "gloss": "@gloss", "fresh": "@fresh", "faint": "@faint",
+          "margin": [3, -5, 0, 5], "padding": [0, 0, 2, 0] }
+      ]
+    },
+    "strip": { "fill": "@surface" }
+  },
+
+  "status": {
+    "root": {
+      "type": "frame", "padding": [10, 12, 12, 12], "radius": 12,
+      "fill": { "linear": 180, "stops": ["@sky_top", ["@sky_mid", 0.5], "@sky_low"] },
+      "effects": [{ "type": "drop-shadow", "y": 4, "blur": 10, "color": "@shadow" }],
+      "children": [
+        { "type": "use", "component": "autumn-grove", "height": 34 },
+        { "type": "use", "component": "autumn-ground", "height": 8 },
+        { "type": "use", "component": "autumn-grain" },
+        { "type": "repeat", "bind": "cells", "component": "autumn-status-cell" }
+      ]
+    }
+  },
+
+  "panel": {
+    "radius": 12, "padding": 16, "cell_radius": 8, "pill_radius": 8,
+    "background": { "linear": 180, "stops": ["@sky_top", ["@sky_mid", 0.5], "@sky_low"] },
+    "pill_fill": { "light": { "image": "images/amber-hl-light.svg" }, "dark": { "image": "images/amber-hl-dark.svg" } }, "pill_text": "@hl_text",
+    "highlight": { "light": { "image": "images/amber-hl-light.svg" }, "dark": { "image": "images/amber-hl-dark.svg" } }, "highlight_text": "@hl_text",
+    "underline_color": "@accent", "divider": "@separator",
+    "effects": [{ "type": "drop-shadow", "y": 6, "blur": 18, "color": "@shadow" }],
+    "decorations": {
+      "back": [
+        { "type": "use", "component": "autumn-grove" },
+        { "type": "use", "component": "autumn-haze" },
+        { "type": "use", "component": "autumn-ground" },
+        { "type": "use", "component": "autumn-grain" },
+        { "type": "use", "component": "autumn-beams" },
+        { "type": "use", "component": "autumn-foxtail", "inset": ["auto", "auto", 1, 200] },
+        { "type": "use", "component": "autumn-fall-a", "inset": ["auto", 140, 100, "auto"] },
+        { "type": "use", "component": "autumn-fall-c", "inset": ["auto", "auto", 90, 320] }
+      ]
+    }
+  },
+
+  "keyboard": {
+    "radius": 12, "padding": 16,
+    "background": { "linear": 180, "stops": ["@sky_top", ["@sky_mid", 0.5], "@sky_low"] },
+    "key_fill": { "light": "#ffffff8c", "dark": "#ffffff12" },
+    "next_fill": { "light": "#fffaf0", "dark": "#ffffff2b" },
+    "next_text": "@text",
+    "pressed_fill": { "light": { "image": "images/amber-hl-light.svg" }, "dark": { "image": "images/amber-hl-dark.svg" } }, "pressed_text": "#ffffff",
+    "dimmed_fill": { "light": "#ffffff2e", "dark": "#ffffff08" },
+    "initial": "@fresh",
+    "effects": [{ "type": "drop-shadow", "y": 6, "blur": 18, "color": "@shadow" }],
+    "decorations": {
+      "back": [
+        { "type": "use", "component": "autumn-grove" },
+        { "type": "use", "component": "autumn-haze" },
+        { "type": "use", "component": "autumn-ground" },
+        { "type": "use", "component": "autumn-grain" },
+        { "type": "use", "component": "autumn-beams" },
+        { "type": "use", "component": "autumn-fall-b", "inset": ["auto", 200, 100, "auto"] }
+      ]
+    }
+  }
+}
