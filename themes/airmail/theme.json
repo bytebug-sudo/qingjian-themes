@@ -8,6 +8,7 @@
     "license": "GPL-3.0-or-later",
     "description": "航空信封的红蓝斜纹边，一枚带齿孔的邮票当高亮，角上贴着邮票和邮戳",
     "version": "0.1.0",
+    "min_qingjian": "0.4.2",
     "tags": ["复古", "文艺", "纸张"]
   },
 

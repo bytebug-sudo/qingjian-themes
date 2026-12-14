@@ -8,6 +8,7 @@
     "license": "GPL-3.0-or-later",
         "description": "温润通透的琥珀，仿佛封存了时光：透亮的琥珀框里封着一片叶子，框下挂着树脂滴",
     "version": "0.1.0",
+    "min_qingjian": "0.4.2",
     "tags": ["温暖", "通透", "自然"]
   },
 
