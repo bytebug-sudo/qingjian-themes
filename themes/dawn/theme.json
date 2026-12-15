@@ -160,8 +160,10 @@
       "effects": [{ "type": "drop-shadow", "y": 6, "blur": 18, "color": "@shadow" }],
       "children": [
         { "type": "use", "component": "dawn-stars" },
-        { "type": "use", "component": "dawn-glow", "inset": ["auto", 0, 14, "auto"] },
-        { "type": "use", "component": "dawn-sun", "inset": ["auto", 115, 5, "auto"] },
+        { "type": "frame", "position": "absolute", "inset": [0, 0, 0, 0], "radius": 12, "clip": true, "children": [
+          { "type": "use", "component": "dawn-glow", "inset": ["auto", 0, 14, "auto"] },
+          { "type": "use", "component": "dawn-sun", "inset": ["auto", 115, 5, "auto"] }
+        ] },
         { "type": "use", "component": "dawn-far" },
         { "type": "use", "component": "dawn-mid" },
         { "type": "use", "component": "dawn-near" },
@@ -180,13 +182,17 @@
       "effects": [{ "type": "drop-shadow", "y": 6, "blur": 18, "color": "@shadow" }],
       "children": [
         { "type": "use", "component": "dawn-stars" },
-        { "type": "use", "component": "dawn-glow", "inset": ["auto", 40, 14, "auto"] },
-        { "type": "use", "component": "dawn-sun", "inset": ["auto", 155, 5, "auto"] },
+        { "type": "frame", "position": "absolute", "inset": [0, 0, 0, 0], "radius": 12, "clip": true, "children": [
+          { "type": "use", "component": "dawn-glow", "inset": ["auto", 40, 14, "auto"] },
+          { "type": "use", "component": "dawn-sun", "inset": ["auto", 155, 5, "auto"] }
+        ] },
         { "type": "use", "component": "dawn-far" },
         { "type": "use", "component": "dawn-mid" },
         { "type": "use", "component": "dawn-near" },
         { "type": "use", "component": "dawn-grain" },
-        { "type": "use", "component": "dawn-birds", "inset": [12, 230, "auto", "auto"] },
+        { "type": "frame", "position": "absolute", "inset": [0, 0, 0, 0], "radius": 12, "clip": true, "children": [
+          { "type": "use", "component": "dawn-birds", "inset": [12, 230, "auto", "auto"] }
+        ] },
         { "type": "use", "component": "dawn-reeds-back", "inset": ["auto", -20, 0, "auto"] },
         { "type": "use", "component": "dawn-reeds-front", "inset": ["auto", -10, 0, "auto"] },
         { "type": "use", "component": "top_line" },

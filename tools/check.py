@@ -108,6 +108,8 @@ def newer_features(data, surface_files, image_files):
         if isinstance(node, dict):
             if node.get("repeat") == "round":
                 found.append(("0.4.2", '图片平铺 "repeat": "round"'))
+            if node.get("clip") is True:
+                found.append(("0.4.2", '框裁剪子节点 "clip": true'))
             if set(node) == {"light", "dark"} and any(is_fill(v) for v in node.values()):
                 found.append(("0.4.2", '按浅色 / 深色分开写的图片或渐变填充'))
             for value in node.values():

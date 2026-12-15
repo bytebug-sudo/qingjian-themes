@@ -153,8 +153,10 @@
         { "type": "use", "component": "sea-sand" },
         { "type": "use", "component": "sea-foam" },
         { "type": "use", "component": "sea-glass", "inset": ["auto", 14, 1, "auto"] },
-        { "type": "use", "component": "sea-sparkle", "inset": ["auto", "auto", 3, 40] },
-        { "type": "use", "component": "sea-sparkle-late", "inset": ["auto", "auto", 7, 96] },
+        { "type": "frame", "position": "absolute", "inset": [0, 0, 0, 0], "radius": 12, "clip": true, "children": [
+          { "type": "use", "component": "sea-sparkle", "inset": ["auto", "auto", 3, 40] },
+          { "type": "use", "component": "sea-sparkle-late", "inset": ["auto", "auto", 7, 96] }
+        ] },
         { "type": "use", "component": "top_line", "margin": [0, 20, 0, 0] },
         { "type": "frame", "when": "candidates", "table": { "row_height": 30 }, "align_self": "stretch",
           "children": [{ "type": "repeat", "bind": "candidates", "component": "row" }] },
@@ -170,8 +172,10 @@
         { "type": "use", "component": "sea-sand" },
         { "type": "use", "component": "sea-foam" },
         { "type": "use", "component": "sea-glass", "inset": ["auto", 22, 1, "auto"] },
-        { "type": "use", "component": "sea-sparkle", "inset": ["auto", "auto", 3, 120] },
-        { "type": "use", "component": "sea-sparkle-late", "inset": ["auto", "auto", 7, 340] },
+        { "type": "frame", "position": "absolute", "inset": [0, 0, 0, 0], "radius": 12, "clip": true, "children": [
+          { "type": "use", "component": "sea-sparkle", "inset": ["auto", "auto", 3, 120] },
+          { "type": "use", "component": "sea-sparkle-late", "inset": ["auto", "auto", 7, 340] }
+        ] },
         { "type": "use", "component": "top_line" },
         { "type": "frame", "when": "candidates", "align_self": "stretch", "padding": [2, 8, 0, 8], "gap": 14,
           "children": [
